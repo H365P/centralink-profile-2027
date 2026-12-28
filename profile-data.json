@@ -7,12 +7,12 @@
     "tagline": "Kết nối hệ sinh thái\nNâng tầm DOOH Việt",
     "heroEyebrow": "HỒ SƠ NĂNG LỰC DOANH NGHIỆP",
     "heroTitle": "CENTRALINK\nPROFILE 2027",
-    "heroLead": "Centralink tiên phong tại thị trường Việt Nam trong xây dựng và vận hành DOOH Platform — ứng dụng công nghệ để tối ưu quản trị quảng cáo ngoài trời: Booking, Kết nối, Vận hành, Kiểm soát và Đo lường minh bạch chuẩn Digital.",
+    "heroLead": "Centralink tiên phong tại thị trường Việt Nam trong xây dựng và vận hành pDOOH Platform (Programmatic Digital OOH) — ứng dụng nền tảng công nghệ Programmatic để tối ưu quản trị quảng cáo ngoài trời: Booking, Kết nối, Vận hành, Kiểm soát và Đo lường minh bạch chuẩn Digital.",
     "website": "https://centralink.vn/",
     "hotline": "028 35122333",
     "address": "Số 9A Tôn Đức Thắng, P. Sài Gòn, TP. HCM",
     "qrUrl": "https://centralink.vn/",
-    "mktNoteIntro": "Vietnam DOOH Platform — Chuẩn kết nối chung cho hệ sinh thái quảng cáo ngoài trời",
+    "mktNoteIntro": "pDOOH Platform — Chuẩn kết nối chung cho hệ sinh thái quảng cáo ngoài trời",
     "kpis": [
       {
         "val": "500",
@@ -43,6 +43,7 @@
     },
     "marquee": [
       "CENTRALINK",
+      "pDOOH PLATFORM",
       "TIÊN PHONG DOOH",
       "200+ ĐỐI TÁC",
       "300 TRIỆU+ LƯỢT TIẾP CẬN / NGÀY",
@@ -61,7 +62,7 @@
     {
       "icon": "assets/icons/05_booking_contract_quote.webp",
       "value": "TIÊN PHONG",
-      "label": "Ứng dụng Programmatic xây dựng nền tảng DOOH Platform tại Việt Nam"
+      "label": "Ứng dụng Programmatic xây dựng nền tảng pDOOH Platform tại Việt Nam với mức an toàn thông tin cấp độ 3"
     },
     {
       "icon": "assets/icons/07_target_audience_ooh.webp",
@@ -209,7 +210,7 @@
         "Quy mô: 500+ Billboards/LEDs phủ 34 tỉnh thành",
         "Phân bổ: TP.HCM (300+), Hà Nội (150+), Đà Nẵng (50+), Cần Thơ (35+), Hải Phòng (20+)",
         "Tầm nhìn: Xa trên 500m, đón đầu lưu lượng giao thông liên tục",
-        "Kết nối: Đấu nối trực tiếp lên Vietnam DOOH Platform để kiểm tra lịch trống"
+        "Kết nối: Đấu nối trực tiếp lên pDOOH Platform để kiểm tra lịch trống"
       ],
       "photos": [
         "assets/photos/pano_1.webp",
@@ -242,10 +243,10 @@
         "Định giá: Linh hoạt theo gói tuần/tháng hoặc Programmatic RTB"
       ],
       "photos": [
+        "assets/photos/led_caravelle_1a.webp",
         "assets/photos/pano_3.webp",
         "assets/photos/pano_b_2.webp",
-        "assets/photos/pano_b_3.webp",
-        "assets/photos/pano_b_4.webp"
+        "assets/photos/pano_b_3.webp"
       ],
       "visible": true
     },
@@ -600,14 +601,14 @@
     "meta": {
       "heroEyebrow": "CORPORATE PROFILE",
       "heroTitle": "CENTRALINK PROFILE 2027",
-      "heroLead": "Centralink pioneers Vietnam's DOOH Platform — applying technology to streamline out-of-home advertising governance: Booking, Connectivity, Operations, Control, and Digital-grade transparent measurement.",
+      "heroLead": "Centralink pioneers Vietnam's pDOOH Platform (Programmatic Digital OOH) — applying Programmatic technology to streamline out-of-home advertising governance: Booking, Connectivity, Operations, Control, and Digital-grade measurement.",
       "tagline": "Connecting the Ecosystem — Elevating Vietnam DOOH",
       "address": "9A Ton Duc Thang St., Saigon Ward, HCMC"
     },
     "advantages": [
       {
         "value": "PIONEER",
-        "label": "Applying Programmatic technology to build Vietnam's DOOH Platform"
+        "label": "Applying Programmatic technology to build Vietnam's pDOOH Platform with Level 3 Information Security"
       },
       {
         "value": "200+",
@@ -817,7 +818,108 @@
         "badge": "Co-organizing Partner",
         "desc": "Vietnam Creative Advertising Awards — national project co-hosted by MCST, HCMC People's Committee & VAA."
       }
-    ]
+    ],
+    "orderWorkflow": {
+      "title": "8-Step Digitized Order Workflow",
+      "lead": "Fast response time, 100% digitized workflow with full step-by-step audit trails.",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Intake",
+          "desc": "Booking & sales assignment"
+        },
+        {
+          "num": "02",
+          "title": "Allocation",
+          "desc": "Lock sites & broadcast slots"
+        },
+        {
+          "num": "03",
+          "title": "Pricing Policy",
+          "desc": "Rate-card proposal approval"
+        },
+        {
+          "num": "04",
+          "title": "Contract",
+          "desc": "Negotiation & legal review"
+        },
+        {
+          "num": "05",
+          "title": "Signing",
+          "desc": "Payment schedule setup"
+        },
+        {
+          "num": "06",
+          "title": "Moderation",
+          "desc": "Artwork & TVC compliance check"
+        },
+        {
+          "num": "07",
+          "title": "Execution",
+          "desc": "Play schedule, photos & video"
+        },
+        {
+          "num": "08",
+          "title": "Completion",
+          "desc": "Proof of Play & archiving"
+        }
+      ]
+    },
+    "aiMeasurement": {
+      "title": "AI Audience Measurement — Effective & Privacy-First",
+      "lead": "Edge AI Tracking with anonymized audience aggregation and strict privacy governance.",
+      "nodes": [
+        {
+          "phase": "On-Site Processing",
+          "title": "Camera / Sensor",
+          "desc": "Zone view capture"
+        },
+        {
+          "phase": "On-Site Processing",
+          "title": "Edge AI",
+          "desc": "Anonymous detection & counting"
+        },
+        {
+          "phase": "On-Site Processing",
+          "title": "Privacy Filter",
+          "desc": "Strips all personal identifiers"
+        },
+        {
+          "phase": "Analytics & Reporting",
+          "title": "Event API",
+          "desc": "Verified aggregated events"
+        },
+        {
+          "phase": "Analytics & Reporting",
+          "title": "Analytics Store",
+          "desc": "Retention & role-based access"
+        },
+        {
+          "phase": "Analytics & Reporting",
+          "title": "Dashboard",
+          "desc": "Site & campaign KPIs"
+        }
+      ],
+      "privacyBadge": "Privacy by Design — No facial recognition, no cross-location tracking. Privacy impact assessed prior to deployment."
+    },
+    "dataControlCenter": {
+      "title": "Centralink Data Control Center (SOC)",
+      "lead": "Live operations center monitoring screens in real time for instant incident detection and resolution.",
+      "features": [
+        {
+          "title": "Monitoring Wall",
+          "desc": "View up to 20 screens simultaneously with regional filters & auto-patrol."
+        },
+        {
+          "title": "Operator Console",
+          "desc": "Side-by-side dual big-screen inspection and rapid source switching."
+        },
+        {
+          "title": "Video Extraction",
+          "desc": "Retrieve recorded broadcast footage for transparent reconciliation & Proof of Play."
+        }
+      ]
+    }
   },
   "mappingShowcase": [
     {
@@ -894,7 +996,7 @@
     {
       "old": "– Ước lượng lưu lượng thủ công",
       "axis": "Đo lường hiệu quả",
-      "new": "✓ Metric chuẩn hóa Digital theo thời gian thực"
+      "new": "✓ AI Tracking — Phân tích khán giả ẩn danh chuẩn hóa Digital"
     },
     {
       "old": "– Vận hành phân tán, khó kiểm soát",
@@ -943,8 +1045,8 @@
     {
       "id": "dooh-platform",
       "visible": true,
-      "navLabel": "DOOH Platform",
-      "tag": "Vietnam DOOH Platform",
+      "navLabel": "pDOOH Platform",
+      "tag": "pDOOH Platform (Programmatic Digital OOH)",
       "title": "Quản trị tập trung / Định giá linh hoạt / Proof of Play",
       "lead": "Tối ưu toàn bộ quy trình từ lập kế hoạch, đấu giá thời gian thực (RTB) đến nghiệm thu minh bạch đáp ứng Nghị định 342/2025."
     },
@@ -953,7 +1055,7 @@
       "visible": true,
       "navLabel": "Sản phẩm",
       "tag": "Hệ sinh thái DOOH",
-      "title": "Sản phẩm thuộc hệ sinh thái Vietnam DOOH Platform",
+      "title": "Sản phẩm thuộc hệ sinh thái pDOOH Platform",
       "lead": ""
     },
     {
@@ -966,5 +1068,120 @@
     }
   ],
   "customSections": [],
-  "devRequests": []
+  "devRequests": [],
+  "orderWorkflow": {
+    "title": "Quy trình số hóa đơn hàng 8 bước",
+    "lead": "Tốc độ phản hồi nhanh, quy trình số hóa 100%, hệ thống theo dõi và ghi nhận đầy đủ từng bước minh bạch.",
+    "steps": [
+      {
+        "num": "01",
+        "title": "Tiếp nhận",
+        "desc": "Booking và phân công sale"
+      },
+      {
+        "num": "02",
+        "title": "Xác lập",
+        "desc": "Chốt vị trí, gói phát"
+      },
+      {
+        "num": "03",
+        "title": "Chính sách",
+        "desc": "Duyệt tờ trình giá"
+      },
+      {
+        "num": "04",
+        "title": "Hợp đồng",
+        "desc": "Đàm phán và rà soát"
+      },
+      {
+        "num": "05",
+        "title": "Ký kết",
+        "desc": "Lập lịch thanh toán"
+      },
+      {
+        "num": "06",
+        "title": "Kiểm duyệt",
+        "desc": "Duyệt maket và TVC"
+      },
+      {
+        "num": "07",
+        "title": "Triển khai",
+        "desc": "Lịch phát, ảnh, video"
+      },
+      {
+        "num": "08",
+        "title": "Hoàn tất",
+        "desc": "Nghiệm thu và lưu hồ sơ"
+      }
+    ]
+  },
+  "aiMeasurement": {
+    "title": "Đo lường bằng AI — Hiệu quả và bảo mật",
+    "lead": "AI Tracking xử lý tại biên, dữ liệu tổng hợp và kiểm soát quyền riêng tư chuẩn Digital.",
+    "nodes": [
+      {
+        "phase": "Xử lý tại điểm đặt",
+        "title": "Camera / Sensor",
+        "desc": "Dữ liệu vùng quan sát"
+      },
+      {
+        "phase": "Xử lý tại điểm đặt",
+        "title": "Edge AI",
+        "desc": "Phát hiện, đếm ẩn danh"
+      },
+      {
+        "phase": "Xử lý tại điểm đặt",
+        "title": "Privacy Filter",
+        "desc": "Lược bỏ dữ liệu định danh"
+      },
+      {
+        "phase": "Phân tích & Báo cáo",
+        "title": "Event API",
+        "desc": "Sự kiện tổng hợp có xác thực"
+      },
+      {
+        "phase": "Phân tích & Báo cáo",
+        "title": "Analytics Store",
+        "desc": "Lưu theo thời hạn và phân quyền"
+      },
+      {
+        "phase": "Phân tích & Báo cáo",
+        "title": "Dashboard",
+        "desc": "Chỉ số theo điểm đặt & chiến dịch"
+      }
+    ],
+    "privacyBadge": "Privacy by Design — Không nhận diện danh tính, không theo dõi xuyên địa điểm. Đánh giá quyền riêng tư trước triển khai."
+  },
+  "dataControlCenter": {
+    "title": "Trung tâm kiểm soát dữ liệu của Centralink",
+    "lead": "Trung tâm điều hành theo dõi TRỰC TIẾP màn hình, phát hiện sự cố và xử lý kịp thời.",
+    "features": [
+      {
+        "title": "Tường giám sát",
+        "desc": "Xem đến 20 màn hình một lúc, lọc theo nhóm địa bàn, tuần tra tự động."
+      },
+      {
+        "title": "Bàn điều hành",
+        "desc": "Xem lớn hai màn hình cạnh nhau, chuyển nguồn nhanh."
+      },
+      {
+        "title": "Trích xuất video",
+        "desc": "Lấy lại hình ảnh phát sóng để đối chiếu, nghiệm thu minh bạch."
+      }
+    ],
+    "photos": [
+      {
+        "photo": "assets/photos/soc-1.webp",
+        "caption": "Trung tâm giám sát trực tiếp hệ thống màn hình toàn quốc"
+      },
+      {
+        "photo": "assets/photos/soc-2.webp",
+        "caption": "Tường giám sát 20 màn hình & điều phối vận hành"
+      },
+      {
+        "photo": "assets/photos/soc-3.webp",
+        "caption": "Bàn điều hành & trích xuất bằng chứng phát sóng"
+      }
+    ]
+  }
 }
