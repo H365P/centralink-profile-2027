@@ -76,22 +76,30 @@
       transform-origin: left center; transform: scaleX(0); will-change: transform;
     }
 
-    /* Header (Centered Pill Navigation on PC) */
+    /* Header (4-Zone Navigation on PC) */
     .site-header {
       position: fixed; top: 0; left: 0; right: 0; height: 60px; z-index: 90;
       background: var(--header-bg); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--line);
-      padding: 0 24px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand-link { justify-self: start; }
+    .brand-link { flex-shrink: 0; }
     .brand-link img { height: 32px; width: auto; display: block; }
-    .nav-links { display: flex; align-items: center; justify-self: center; gap: 2px; }
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: 2px; flex: 1 1 auto; }
     .nav-links a {
       text-decoration: none; color: var(--ink-2); font-size: 12.5px; font-weight: 600;
       padding: 7px 12px; border-radius: 999px; transition: all 0.2s ease; white-space: nowrap;
     }
     .nav-links a:hover, .nav-links a.active { background: var(--surface); color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
-    .header-actions { display: flex; align-items: center; justify-self: end; gap: 8px; }
+    .header-actions { display: flex; align-items: center; flex-shrink: 0; gap: 14px; }
+    .header-utils { display: inline-flex; align-items: center; gap: 6px; }
+    .header-zone-sep {
+      width: 1px; height: 20px; flex-shrink: 0;
+      background: color-mix(in srgb, var(--ink) 14%, transparent);
+    }
+    html[data-theme="dark"] .header-zone-sep {
+      background: rgba(255, 255, 255, 0.16);
+    }
 
     /* Lusion Pill Button with Dot */
     .btn {
@@ -588,7 +596,8 @@
     @media (max-width: 960px) {
       .site-header { display: flex; justify-content: space-between; padding: 0 12px; height: 52px; gap: 6px; }
       .brand-link img { height: 27px; }
-      .header-actions { gap: 5px; margin-left: auto; }
+      .header-actions { gap: 6px; margin-left: auto; }
+      .header-utils { gap: 5px; }
       .header-actions .btn { font-size: 11.5px; padding: 5px 9px; height: 30px; }
       .header-actions .btn--primary { padding: 0 12px; height: 30px; }
       #btnLang { min-width: 34px !important; padding: 5px 7px !important; }
@@ -1304,7 +1313,7 @@
     .manifesto-band .m-row-3 { padding-bottom: 0.14em; }
     /* Prevent blank white gaps from offscreen batch animations on iOS touch scroll */
     @media (max-width: 960px) {
-      .stat-card, .prod-card, .media-card, .cmp-item-card, .hub-btn, .lusion-meta h2, #contactTagline {
+      .stat-card, .prod-card, .media-card, .cmp-item-card, .lusion-meta h2, #contactTagline {
         opacity: 1 !important;
         clip-path: none !important;
       }
@@ -1770,7 +1779,7 @@
 
     html:not(.js-ready) .wf-z-card { opacity: 1 !important; transform: none !important; }
     @media (max-width: 960px) {
-      body.fx-hub-glide .hub-wrap { grid-template-columns: 1fr; gap: 14px; }
+      body.fx-hub-glide .hub-wrap { grid-template-columns: 1fr; gap: 16px; }
       body.fx-hub-glide .hub-detail {
         position: sticky;
         top: 64px;
@@ -1780,16 +1789,6 @@
         padding: 10px 12px;
         gap: 8px;
         border-radius: 18px;
-      }
-      body.fx-hub-glide .hub-detail::after {
-        content: "";
-        position: absolute;
-        left: -8px;
-        right: -8px;
-        top: 100%;
-        height: 22px;
-        background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
-        pointer-events: none;
       }
       html[data-theme="dark"] body.fx-hub-glide .hub-detail {
         box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48);
@@ -1812,11 +1811,11 @@
         overflow: hidden;
       }
       body.fx-hub-glide .hub-detail #hubDetailLink { padding: 7px 14px; font-size: 12px; }
-      body.fx-hub-glide .hub-nodes { position: relative; z-index: 1; gap: 10px; padding-bottom: 16px; }
+      body.fx-hub-glide .hub-nodes { position: relative; z-index: 1; gap: 10px; padding-top: 16px; padding-bottom: 16px; }
       body.fx-hub-glide .hub-btn {
         min-height: 68px; padding: 12px 15px;
         will-change: opacity, transform;
-        transition: opacity 0.14s ease-out, transform 0.16s ease-out, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+        transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, color 0.24s ease;
       }
       body.fx-hub-glide .hub-btn.active .hub-btn-acc { display: none; }
       body.fx-soc-bento .soc-bento-grid { grid-template-columns: 1fr; }
@@ -1890,9 +1889,10 @@
       }
       body.fx-nav-morph .site-header.is-morphed {
         top: 12px;
-        width: min(1140px, calc(100% - 32px));
+        width: min(1160px, calc(100% - 32px));
         height: 52px;
-        padding: 0 16px;
+        padding: 0 10px 0 18px;
+        gap: 14px;
         border-radius: 999px;
         border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
         background: color-mix(in srgb, var(--surface) 88%, transparent);
@@ -2160,6 +2160,7 @@
     <a href="#cover" class="brand-link">
       <img id="navLogo" src="assets/logos/logo-horizontal-dark.png" alt="CENTRALINK" />
     </a>
+    <span class="header-zone-sep desktop-only" aria-hidden="true"></span>
     <nav class="nav-links" id="topNav">
       <span class="nav-pill-bg" id="navPillIndicator" aria-hidden="true"></span>
       <a href="#clients">Đối tác</a>
@@ -2170,11 +2171,14 @@
       <a href="#products">Sản phẩm</a>
       <a href="#btl">BTL &amp; Mapping</a>
     </nav>
+    <span class="header-zone-sep desktop-only" aria-hidden="true"></span>
     <div class="header-actions">
-      <button class="btn" id="btnLang" type="button" style="min-width:42px; padding:7px 10px;">EN</button>
-      <button class="btn btn--icon morph-theme" id="btnTheme" type="button" title="Chuyển Sáng / Tối"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-      <button class="btn desktop-only" id="btnOpenPdf" type="button">Tải PDF</button>
+      <div class="header-utils">
+        <button class="btn" id="btnLang" type="button" style="min-width:42px; padding:7px 10px;">EN</button>
+        <button class="btn btn--icon morph-theme" id="btnTheme" type="button" title="Chuyển Sáng / Tối"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+      </div>
       <button class="btn admin-only desktop-only" id="btnToggleMktTop" type="button">Ghi chú MKT</button>
+      <span class="header-zone-sep desktop-only" aria-hidden="true"></span>
       <a class="btn btn--primary" href="https://centralink.vn/">Booking ↗</a>
       <button class="btn btn--icon mobile-only" id="btnMobileMenu" type="button" aria-label="Mở menu">
         <svg class="morph-menu" id="morphMenuIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -3250,7 +3254,8 @@
       document.querySelectorAll('#drawerLinks a span:first-child').forEach((s, i) => { if (tr('drawer')[i]) s.textContent = tr('drawer')[i]; });
       document.getElementById('btnLang').textContent = tr('btnLang');
       const mlb = document.getElementById('mLangBtn'); if (mlb) mlb.textContent = tr('mBtnLang');
-      document.getElementById('btnOpenPdf').textContent = tr('btnPdf');
+      const btnPdfTop = document.getElementById('btnOpenPdf');
+      if (btnPdfTop) btnPdfTop.textContent = tr('btnPdf');
       const zCueSpan = document.querySelector('#zoomCue span');
       if (zCueSpan) zCueSpan.textContent = tr('zoomCue');
 
@@ -3463,19 +3468,18 @@
           const hubNodesEl = document.getElementById('hubNodes');
           if (!wrap || !hubDetailEl || !hubNodesEl || !hubBtns.length) return;
           const detailBottom = hubDetailEl.getBoundingClientRect().bottom;
-          const disappearLine = detailBottom + 10;
-          const fadeZone = 115;
-          const fadeStartLine = disappearLine + fadeZone;
+          const disappearLine = detailBottom + 8;
           let firstVisibleIdx = -1;
           hubBtns.forEach((b, i) => {
             const top = b.getBoundingClientRect().top;
+            const fadeZone = i === 0 ? 24 : 62;
             const raw = Math.max(0, Math.min(1, (top - disappearLine) / fadeZone));
-            const eased = Math.pow(raw, 1.35);
+            const eased = raw * raw * (3 - 2 * raw);
             b.style.opacity = eased.toFixed(3);
             b.style.visibility = '';
-            b.style.pointerEvents = raw < 0.22 ? 'none' : '';
-            b.style.transform = raw < 1 ? `translateY(${(-5 * (1 - eased)).toFixed(2)}px) scale(${(0.98 + 0.02 * eased).toFixed(3)})` : '';
-            if (firstVisibleIdx === -1 && top > disappearLine + 18) firstVisibleIdx = i;
+            b.style.pointerEvents = raw < 0.2 ? 'none' : '';
+            b.style.transform = raw < 1 ? `scale(${(0.975 + 0.025 * eased).toFixed(3)})` : '';
+            if (firstVisibleIdx === -1 && top > disappearLine + 16) firstVisibleIdx = i;
           });
           if (performance.now() < hubManualLockUntil) return;
           const wrapRect = wrap.getBoundingClientRect();
@@ -3908,7 +3912,8 @@
     if (document.getElementById('mLangBtn')) document.getElementById('mLangBtn').addEventListener('click', () => { toggleLang(); closeDrawer(); });
 
     function openPdfModal() { document.getElementById('pdfModal').classList.add('open'); }
-    document.getElementById('btnOpenPdf').addEventListener('click', openPdfModal);
+    const btnPdfTopEl = document.getElementById('btnOpenPdf');
+    if (btnPdfTopEl) btnPdfTopEl.addEventListener('click', openPdfModal);
     document.getElementById('btnFooterPdf').addEventListener('click', openPdfModal);
     if (document.getElementById('mPdfBtn')) document.getElementById('mPdfBtn').addEventListener('click', () => { closeDrawer(); openPdfModal(); });
     window.exportPdfLang = function(lang) { currentLang = lang; renderAll(); closeModal('pdfModal'); setTimeout(() => window.print(), 180); };
