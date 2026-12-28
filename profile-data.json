@@ -1183,5 +1183,15 @@
         "caption": "Bàn điều hành & trích xuất bằng chứng phát sóng"
       }
     ]
+  },
+  "fxConfig": {
+    "asciiWave": "on",
+    "buttons": "both",
+    "hub": "glide",
+    "workflow": "stack",
+    "aiCards": "motion",
+    "soc": "bento",
+    "serviceTiles": "on",
+    "colorMatch": "on"
   }
 }
