@@ -1186,12 +1186,10 @@
   },
   "fxConfig": {
     "asciiWave": "on",
-    "buttons": "both",
+    "buttons": "shiny",
     "hub": "glide",
-    "workflow": "stack",
-    "aiCards": "motion",
     "soc": "bento",
     "serviceTiles": "on",
-    "colorMatch": "on"
+    "aiMotion": "on"
   }
 }
