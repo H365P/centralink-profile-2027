@@ -5882,6 +5882,19 @@
       window.addEventListener('scroll', window._cmpFocusScrollHandler, { passive: true });
     }
     initCmpFocusDeck();
+
+    /* === Mobile/WebView Image Auto-Retry === */
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      const src = img.getAttribute('src') || '';
+      if (!src || src.startsWith('data:')) return;
+      const retry = parseInt(img.dataset.imgRetry || '0', 10);
+      if (retry >= 2) return;
+      img.dataset.imgRetry = String(retry + 1);
+      const cleanSrc = src.split('?')[0];
+      setTimeout(() => { img.src = cleanSrc + '?r=' + (retry + 1); }, 450 * (retry + 1));
+    }, true);
   </script>
 </body>
 </html>
