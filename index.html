@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CENTRALINK PROFILE 2027 — Centralink Profile (v52.0)</title>
+  <title>CENTRALINK PROFILE 2027 — Centralink Profile (v54.0)</title>
   <link rel="icon" type="image/png" href="assets/logos/logo-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root, html[data-theme="light"] {
+      --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-display: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
       --bg: #F7FAFF;
       --bg-2: #ECF3FF;
       --surface: #FFFFFF;
       --surface-solid: #FFFFFF;
-      --ink: #0A1633;
-      --ink-2: #30456D;
-      --muted: #63789E;
-      --line: rgba(0, 56, 255, 0.10);
+      --ink: #2C3648;
+      --ink-2: #526075;
+      --muted: #7B899E;
+      --line: rgba(15, 35, 85, 0.10);
       --accent: #0038FF;
       --accent-2: #0094FF;
       --accent-soft: rgba(0, 56, 255, 0.07);
@@ -27,27 +29,30 @@
     }
 
     html[data-theme="dark"] {
-      --bg: #08152E;
-      --bg-2: #0D1F42;
-      --surface: #0F234A;
-      --surface-solid: #0F234A;
-      --ink: #F0F6FF;
-      --ink-2: #B3C9EE;
-      --muted: #7C99C9;
-      --line: rgba(96, 165, 250, 0.18);
-      --accent: #38BDF8;
-      --accent-2: #0088FF;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --header-bg: rgba(8, 21, 46, 0.86);
-      --card-shadow: 0 20px 48px rgba(4, 12, 30, 0.42);
+      --bg: #0A1D4E;
+      --bg-2: #102B6E;
+      --card: rgba(19, 54, 142, 0.64);
+      --surface: rgba(19, 54, 142, 0.68);
+      --surface-solid: #112D75;
+      --ink: #FFFFFF;
+      --ink-2: #D4E6FF;
+      --muted: #98BAEE;
+      --line: rgba(110, 188, 255, 0.36);
+      --accent: #4DA8FF;
+      --accent-2: #00DCFF;
+      --accent-soft: rgba(77, 168, 255, 0.20);
+      --header-bg: rgba(10, 29, 78, 0.84);
+      --card-shadow: 0 18px 42px rgba(4, 16, 56, 0.42), 0 0 28px rgba(0, 112, 255, 0.18);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-padding-block-start: 76px; }
     html, body { max-width: 100%; overflow-x: clip; }
+    .btn, .hub-btn, .nav-links a, .cmp-v53-row { -webkit-tap-highlight-color: transparent; }
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
     body {
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      font-family: var(--font-body);
       background:
         radial-gradient(ellipse 75% 40% at 85% 4%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 62%),
         radial-gradient(ellipse 65% 38% at 12% 52%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 62%),
@@ -58,9 +63,20 @@
       -webkit-font-smoothing: antialiased;
       transition: background 0.3s ease, color 0.3s ease;
     }
+    html[data-theme="dark"] body {
+      background:
+        radial-gradient(ellipse 72% 46% at 50% 10%, rgba(0, 110, 255, 0.42), transparent 64%),
+        radial-gradient(ellipse 58% 42% at 86% 42%, rgba(0, 168, 255, 0.24), transparent 62%),
+        radial-gradient(ellipse 55% 38% at 14% 68%, rgba(0, 128, 255, 0.24), transparent 62%),
+        linear-gradient(rgba(110, 188, 255, 0.115) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110, 188, 255, 0.115) 1px, transparent 1px),
+        #0A1D4E;
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px, 100% 100%;
+    }
+    h1, h2, h3, h4, .big, .num { font-family: var(--font-display); }
     main, .sec-band, .sec-inner { max-width: 100%; }
     .kpi-box, .stat-card, .hub-btn, .hub-detail, .prod-card, .media-card, .ms-card, .cmp-item-card, .cmp-wing { min-width: 0; }
-    .num { font-family: 'Space Grotesk', 'Be Vietnam Pro', sans-serif; font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
     h1, h2, h3, .big { text-wrap: balance; }
     p, li, .lead, .prod-desc { text-wrap: pretty; }
 
@@ -109,7 +125,9 @@
       padding: 8px 16px; border-radius: 999px; cursor: pointer; text-decoration: none;
       transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); white-space: nowrap;
     }
-    .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 56, 255, 0.12); }
+    @media (hover: hover) {
+      .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 56, 255, 0.12); }
+    }
     .btn--primary {
       background: var(--accent); border-color: transparent; color: #FFFFFF;
       box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 20%, transparent);
@@ -118,9 +136,11 @@
       background: #0052FF !important; border-color: transparent !important; color: #FFFFFF !important;
       box-shadow: none !important; filter: none !important; height: 34px; padding: 0 15px; line-height: 1;
     }
-    .site-header .btn--primary:hover, .mobile-drawer .btn--primary:hover {
-      background: #0040CC !important; color: #FFFFFF !important;
-      box-shadow: none !important; filter: none !important; transform: none;
+    @media (hover: hover) {
+      .site-header .btn--primary:hover, .mobile-drawer .btn--primary:hover {
+        background: #0040CC !important; color: #FFFFFF !important;
+        box-shadow: none !important; filter: none !important; transform: none;
+      }
     }
     .site-header .btn--primary::before, .mobile-drawer .btn--primary::before {
       display: none !important; content: none !important; animation: none !important;
@@ -742,8 +762,15 @@
     html[data-theme="dark"] .ms-card,
     html[data-theme="dark"] .media-card,
     html[data-theme="dark"] .hub-detail,
-    html[data-theme="dark"] .cmp-item-card {
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--card-shadow);
+    html[data-theme="dark"] .hub-btn:not(.active),
+    html[data-theme="dark"] .soc-feat-card,
+    html[data-theme="dark"] .cmp-v53-stage,
+    html[data-theme="dark"] .wf-wave-sticky {
+      background: linear-gradient(155deg, rgba(24, 68, 174, 0.56) 0%, rgba(12, 38, 108, 0.72) 100%);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-color: rgba(110, 190, 255, 0.42);
+      box-shadow: inset 0 1px 0 rgba(165, 218, 255, 0.30), var(--card-shadow);
     }
 
     .btn:active, .hub-btn:active, .x-btn:active, .mob-bm:active {
@@ -1063,11 +1090,16 @@
       position: relative; width: 54px; height: 28px; border-radius: 999px; margin: 0 auto;
       background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 3;
     }
+    html[data-theme="dark"] .dot-tl-node { background: transparent; }
     .dot-node-year {
       font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 800;
       color: var(--muted); padding: 3px 9px; border-radius: 999px;
       background: var(--surface); border: 1px solid var(--line);
       transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html[data-theme="dark"] .dot-node-year {
+      background: rgba(14, 42, 114, 0.88); border-color: rgba(110, 190, 255, 0.44); color: #D4E6FF;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     }
     .dot-tl-row.is-reached .dot-node-year {
       opacity: 0; transform: scale(0.55); pointer-events: none;
@@ -1077,6 +1109,9 @@
       opacity: 0; transform: scale(0.25);
       filter: contrast(1.06) saturate(1.12) drop-shadow(0 4px 10px rgba(0, 56, 255, 0.24));
       transition: opacity 0.32s ease, transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html[data-theme="dark"] .dot-node-logo {
+      filter: drop-shadow(0 0 12px rgba(77, 168, 255, 0.72));
     }
     .dot-tl-row.is-reached .dot-node-logo {
       animation: nodeCelebratePop 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -1359,10 +1394,25 @@
     }
     .ai-privacy-badge b { color: var(--accent); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
 
-    .soc-cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+    .soc-cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 0; }
     .soc-feat-card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 14px 16px; display: flex; flex-direction: column; gap: 5px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 0; overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), border-color 0.28s ease;
+    }
+    .soc-feat-media {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden; cursor: pointer;
+      background: #0A0E1A; border-bottom: 1px solid var(--line);
+    }
+    .soc-feat-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) {
+      .soc-feat-card:hover .soc-feat-media img { transform: scale(1.04); }
+    }
+    .soc-feat-body {
+      padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px;
     }
     .soc-feat-card strong { font-size: 14.5px; color: var(--accent); }
     .soc-feat-card span { font-size: 12.8px; color: var(--ink-2); line-height: 1.45; }
@@ -1450,20 +1500,20 @@
 
     /* === v51.0 ELEVATED CONTRAST + GLIDE ACCORDION + 2-COL Z-FLOW + LIGHT AI STAGE + EMERALD RADIO LIVE === */
     :root {
-      --bg: #EFF4FB;
-      --bg-2: #E4ECF8;
+      --bg: #F3F6FB;
+      --bg-2: #E8EFFA;
       --card: #FFFFFF;
       --surface: #FFFFFF;
-      --line: rgba(15, 35, 85, 0.11);
+      --line: rgba(15, 35, 85, 0.10);
       --card-shadow: 0 10px 28px rgba(15, 32, 78, 0.068), 0 2px 6px rgba(15, 32, 78, 0.038);
     }
     [data-theme="dark"] {
-      --bg: #08152E;
-      --bg-2: #0F2042;
-      --card: #0F1D38;
-      --surface: #0F1D38;
-      --line: rgba(96, 165, 250, 0.20);
-      --card-shadow: 0 14px 32px rgba(2, 8, 24, 0.42);
+      --bg: #0A1D4E;
+      --bg-2: #102B6E;
+      --card: rgba(19, 54, 142, 0.64);
+      --surface: rgba(19, 54, 142, 0.68);
+      --line: rgba(110, 188, 255, 0.36);
+      --card-shadow: 0 18px 42px rgba(4, 16, 56, 0.42), 0 0 28px rgba(0, 112, 255, 0.18);
     }
 
     /* Crisp card separation & zero broken top borders */
@@ -1513,46 +1563,90 @@
       order: 2; display: flex; flex-direction: column; gap: 8px;
     }
     body.fx-hub-glide .hub-btn {
-      text-align: left; padding: 13px 16px; border-radius: 15px;
+      text-align: left; padding: 14px 18px; border-radius: 16px;
       background: var(--card); color: var(--ink); border: 1px solid var(--line);
       box-shadow: 0 4px 14px rgba(15, 32, 78, 0.045);
-      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+      transition: border-color 0.28s ease, box-shadow 0.34s cubic-bezier(0.22,1,0.36,1), transform 0.34s cubic-bezier(0.22,1,0.36,1), background 0.34s ease, padding 0.34s cubic-bezier(0.22,1,0.36,1);
     }
-    body.fx-hub-glide .hub-btn .t { color: var(--ink); font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.28; }
+    body.fx-hub-glide .hub-btn .t { color: var(--ink); font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.28; display: block; }
     body.fx-hub-glide .hub-btn .s { color: var(--ink-2); font-size: 13px; opacity: 0.9; margin-top: 3px; display: block; }
     body.fx-hub-glide .hub-detail #hubDetailTitle { font-size: 24px !important; font-weight: 800; letter-spacing: -0.025em; line-height: 1.22; }
-    body.fx-hub-glide .hub-btn:not(.active):hover {
-      background: var(--card); color: var(--ink);
-      border-color: rgba(0, 56, 255, 0.36);
-      box-shadow: 0 10px 24px rgba(0, 56, 255, 0.10);
-      transform: translateX(2px);
+    .hub-btn-hero { display: none; }
+    .hub-btn-acc-wrap {
+      display: grid; grid-template-rows: 0fr; opacity: 0;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
     }
-    body.fx-hub-glide .hub-btn.active {
-      background: linear-gradient(135deg, #0028B8 0%, #0055FF 55%, #0094FF 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(0, 62, 210, 0.24);
-      transform: none;
-    }
-    body.fx-hub-glide .hub-btn.active .t { color: #FFFFFF; }
-    body.fx-hub-glide .hub-btn.active .s { color: rgba(255, 255, 255, 0.88); opacity: 1; }
     .hub-btn-acc {
-      display: none; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line);
-      font-size: 12.8px; color: var(--ink-2); line-height: 1.48;
+      overflow: hidden; display: block; margin-top: 0; padding-top: 0;
+      font-size: 13px; color: rgba(255, 255, 255, 0.92); line-height: 1.5;
     }
     .hub-btn-acc-link {
-      display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
-      font-size: 12.2px; font-weight: 700; color: var(--accent); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
+      font-size: 12.5px; font-weight: 700; color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px;
     }
-    body.fx-hub-glide .hub-btn.active .hub-btn-acc {
-      display: block;
-      color: rgba(255, 255, 255, 0.90);
-      border-top-color: rgba(255, 255, 255, 0.24);
+    @media (hover: hover) {
+      body.fx-hub-glide .hub-btn:not(.active):hover {
+        background: var(--card); color: var(--ink);
+        border-color: rgba(0, 56, 255, 0.36);
+        box-shadow: 0 10px 24px rgba(0, 56, 255, 0.10);
+        transform: translateX(3px);
+      }
     }
-    body.fx-hub-glide .hub-btn.active .hub-btn-acc-link {
-      color: #FFFFFF;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+    @media (min-width: 961px) {
+      body.fx-hub-glide .hub-btn.active {
+        background: linear-gradient(135deg, #082068 0%, #0044FF 60%, #0077FF 100%);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        color: #FFFFFF;
+        padding: 18px 20px; border-radius: 18px;
+        box-shadow: 0 16px 36px rgba(0, 62, 210, 0.28);
+        transform: none;
+      }
+      body.fx-hub-glide .hub-btn.active .hub-btn-rest { display: none; }
+      body.fx-hub-glide .hub-btn.active .hub-btn-hero {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      }
+      .hub-hero-num {
+        font-family: 'Space Grotesk', sans-serif; font-size: 38px; font-weight: 300; line-height: 1;
+        color: transparent; -webkit-text-stroke: 0.65px rgba(255, 255, 255, 0.30); opacity: 0.50;
+        letter-spacing: -0.02em; flex-shrink: 0;
+      }
+      .hub-hero-name {
+        font-family: 'Be Vietnam Pro', sans-serif; font-size: clamp(24px, 2.5vw, 33px); font-weight: 800;
+        line-height: 1.25; padding-top: 4px; text-transform: uppercase; letter-spacing: -0.015em; text-align: right;
+        white-space: nowrap; flex: 1; min-width: 0;
+        background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0.78) 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      }
+      body.fx-hub-glide .hub-btn.active .hub-btn-acc-wrap {
+        grid-template-rows: 1fr; opacity: 1;
+      }
+      body.fx-hub-glide .hub-btn.active .hub-btn-acc {
+        margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.22);
+      }
+    }
+    @media (max-width: 960px) {
+      body.fx-hub-glide .hub-btn {
+        position: relative; overflow: hidden; isolation: isolate;
+      }
+      body.fx-hub-glide .hub-btn::before {
+        content: ""; position: absolute; inset: 0; border-radius: inherit;
+        background: linear-gradient(135deg, #0028B8 0%, #0055FF 55%, #0094FF 100%);
+        opacity: 0; transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 0; pointer-events: none;
+      }
+      body.fx-hub-glide .hub-btn > * { position: relative; z-index: 1; }
+      body.fx-hub-glide .hub-btn .t,
+      body.fx-hub-glide .hub-btn .s {
+        transition: color 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease;
+      }
+      body.fx-hub-glide .hub-btn.active {
+        border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF;
+        box-shadow: 0 10px 26px rgba(0, 62, 210, 0.24);
+      }
+      body.fx-hub-glide .hub-btn.active::before { opacity: 1; }
+      body.fx-hub-glide .hub-btn.active .t { color: #FFFFFF; }
+      body.fx-hub-glide .hub-btn.active .s { color: rgba(255, 255, 255, 0.88); opacity: 1; }
+      .hub-btn-acc-wrap { display: none !important; }
     }
 
     /* Quy trình 8 bước: 2-Column Z-Pattern One-Way Persistent Scroll Journey */
@@ -1779,7 +1873,7 @@
 
     html:not(.js-ready) .wf-z-card { opacity: 1 !important; transform: none !important; }
     @media (max-width: 960px) {
-      body.fx-hub-glide .hub-wrap { grid-template-columns: 1fr; gap: 16px; }
+      body.fx-hub-glide .hub-wrap { grid-template-columns: 1fr; gap: 8px; }
       body.fx-hub-glide .hub-detail {
         position: sticky;
         top: 64px;
@@ -1811,11 +1905,11 @@
         overflow: hidden;
       }
       body.fx-hub-glide .hub-detail #hubDetailLink { padding: 7px 14px; font-size: 12px; }
-      body.fx-hub-glide .hub-nodes { position: relative; z-index: 1; gap: 10px; padding-top: 16px; padding-bottom: 16px; }
+      body.fx-hub-glide .hub-nodes { position: relative; z-index: 1; gap: 10px; padding-top: 0; padding-bottom: 16px; }
       body.fx-hub-glide .hub-btn {
         min-height: 68px; padding: 12px 15px;
         will-change: opacity, transform;
-        transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease, color 0.24s ease;
+        transition: border-color 0.32s ease, box-shadow 0.36s ease, color 0.32s ease;
       }
       body.fx-hub-glide .hub-btn.active .hub-btn-acc { display: none; }
       body.fx-soc-bento .soc-bento-grid { grid-template-columns: 1fr; }
@@ -2150,6 +2244,293 @@
       .wf-tl-card { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
 
+    /* === v53.0: VEKTAOS 8-STEP PUSHPIN S-CURVE WORKFLOW (8 step.png) === */
+    .wf-pin-wrap {
+      position: relative; max-width: 660px; margin: 18px auto 8px; padding: 10px 0 18px;
+    }
+    .wf-pin-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; overflow: visible;
+    }
+    #wfPinPathBase {
+      stroke: color-mix(in srgb, var(--accent) 22%, transparent);
+      stroke-width: 2.2; stroke-dasharray: 6 7; stroke-linecap: round; fill: none;
+    }
+    #wfPinPathActive {
+      stroke: url(#wfPinGrad);
+      stroke-width: 3.2; stroke-linecap: round; fill: none;
+      filter: drop-shadow(0 0 8px rgba(0, 110, 255, 0.42));
+    }
+    .wf-pin-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      column-gap: 48px; row-gap: 16px; position: relative; z-index: 2;
+    }
+    .wf-pin-card {
+      position: relative; padding: 8px; border-radius: 22px;
+      background: #FFFFFF; border: 1px solid rgba(15, 35, 85, 0.08);
+      box-shadow: 0 18px 42px rgba(15, 35, 95, 0.085), 0 2px 8px rgba(15, 35, 95, 0.04);
+      opacity: 0;
+      transform: translateY(30px) scale(0.86) rotate(var(--tilt, 0deg));
+      transition: opacity 0.46s ease, transform 0.62s cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .wf-pin-card:nth-child(odd) { --tilt: -1.35deg; }
+    .wf-pin-card:nth-child(even) { --tilt: 1.35deg; margin-top: 24px; }
+    .wf-pin-card.is-popped {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(var(--tilt, 0deg));
+    }
+    @media (hover: hover) {
+      .wf-pin-card.is-popped:hover {
+        transform: translateY(-5px) scale(1.02) rotate(0deg);
+        box-shadow: 0 24px 52px rgba(0, 56, 255, 0.14);
+        z-index: 5;
+      }
+    }
+    html[data-theme="dark"] .wf-pin-card {
+      background: linear-gradient(155deg, rgba(24, 68, 174, 0.68) 0%, rgba(12, 38, 108, 0.84) 100%);
+      border-color: rgba(110, 190, 255, 0.40);
+      box-shadow: inset 0 1px 0 rgba(165, 218, 255, 0.28), 0 18px 42px rgba(4, 16, 56, 0.44);
+    }
+    .wf-pushpin {
+      position: absolute; top: -9px; left: 50%; transform: translateX(-50%);
+      width: 20px; height: 20px; border-radius: 50%; z-index: 4;
+      background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, var(--pin-color, #2563EB) 44%, color-mix(in srgb, var(--pin-color, #2563EB) 72%, #000) 100%);
+      box-shadow: 0 6px 14px color-mix(in srgb, var(--pin-color, #2563EB) 45%, rgba(0,0,0,0.28)), inset 0 -2px 4px rgba(0,0,0,0.22);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .wf-pin-inner {
+      position: relative; overflow: hidden;
+      border-radius: 14px; padding: 14px 16px; height: auto;
+      aspect-ratio: auto; min-height: 126px;
+      background: var(--pin-bg, #EFF6FF);
+      border: 1px solid color-mix(in srgb, var(--pin-color, #2563EB) 14%, transparent);
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 0;
+    }
+    html[data-theme="dark"] .wf-pin-inner {
+      background: rgba(8, 26, 78, 0.62);
+      border-color: rgba(110, 190, 255, 0.22);
+    }
+    .wf-pin-num {
+      position: absolute; top: 12px; left: 16px; z-index: 2;
+      font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 800; line-height: 1;
+      color: var(--pin-color, #2563EB); letter-spacing: -0.03em;
+    }
+    html[data-theme="dark"] .wf-pin-num { color: #7CC4FF; }
+    .wf-pin-art {
+      position: absolute; top: 6px; right: 10px; z-index: 1;
+      width: 92px; height: 92px; pointer-events: none;
+      display: grid; place-items: center;
+    }
+    .wf-pin-art::after {
+      content: ""; position: absolute; left: 10%; right: 10%; bottom: 2px; height: 18px;
+      background: radial-gradient(ellipse at center, color-mix(in srgb, var(--pin-color, #2563EB) 22%, transparent) 0%, transparent 72%);
+      filter: blur(6px); pointer-events: none;
+    }
+    .wf-pin-art .icon-3d-wf {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      -webkit-mask-image: linear-gradient(to bottom, #000 56%, rgba(0,0,0,0.45) 82%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 56%, rgba(0,0,0,0.45) 82%, transparent 100%);
+      filter: drop-shadow(0 8px 14px color-mix(in srgb, var(--pin-color, #2563EB) 24%, transparent));
+    }
+    .wf-pin-copy {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; gap: 2px;
+      padding-top: 40px; padding-right: 84px;
+    }
+    .wf-pin-inner h4 { font-size: 15.5px; font-weight: 800; color: var(--ink); margin: 0; line-height: 1.2; }
+    .wf-pin-inner p { font-size: 12.2px; line-height: 1.38; color: var(--ink-2); margin: 0; }
+    .icon-3d-wf { width: 34px; height: 34px; object-fit: contain; display: block; }
+    .icon-3d-node { width: 38px; height: 38px; object-fit: contain; display: block; }
+    .icon-3d-soc { width: 30px; height: 30px; object-fit: contain; display: block; }
+    .cmp-orb-img { width: 52px; height: 52px; object-fit: contain; display: block; }
+    .ai-node-ico { background: transparent !important; border: none !important; box-shadow: none !important; width: 42px !important; height: 42px !important; }
+    .soc-feat-ico { background: transparent !important; border: none !important; width: 32px !important; height: 32px !important; }
+    @media (max-width: 960px) {
+      .wf-pin-wrap { margin-top: 14px; padding: 6px 0 8px; }
+      .wf-pin-svg { display: none; }
+      .wf-pin-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+      .wf-pin-card { padding: 5px; border-radius: 18px; }
+      .wf-pin-card:nth-child(odd) { --tilt: -0.9deg; }
+      .wf-pin-card:nth-child(even) { --tilt: 0.9deg; margin-top: 0; }
+      .wf-pushpin { width: 16px; height: 16px; top: -7px; border-width: 1.5px; }
+      .wf-pin-inner { padding: 10px 10px 9px; border-radius: 13px; aspect-ratio: auto; min-height: 112px; }
+      .wf-pin-num { top: 9px; left: 10px; font-size: 17px; }
+      .wf-pin-art { top: 0; right: 2px; width: 82px; height: 82px; }
+      .wf-pin-copy { padding-top: 40px; padding-right: 0; gap: 2px; }
+      .wf-pin-inner h4 { font-size: 13px; line-height: 1.18; }
+      .wf-pin-inner p { font-size: 10.6px; line-height: 1.3; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wf-pin-card { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    /* === v53.0: CIRCULAR RADIAL BUTTERFLY COMPARISON (truyền thống & pDOOH.jpg) === */
+    .cmp-v53-stage {
+      position: relative; margin-top: 16px; padding: 28px 24px; border-radius: 28px;
+      background: var(--card); border: 1px solid var(--line); box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+    .cmp-v53-head {
+      display: grid; grid-template-columns: 1fr 236px 1fr; gap: 14px; align-items: center;
+      margin-bottom: 16px; padding: 0 124px 14px; border-bottom: 1px solid var(--line);
+      position: relative; z-index: 3;
+    }
+    .cmp-h-badge {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em; padding: 7px 14px; border-radius: 999px; width: fit-content;
+    }
+    .cmp-h-badge--old { justify-self: end; margin-right: 10px; background: #EAEEF4; color: #4A5568; border: 1px solid #CBD5E1; }
+    html[data-theme="dark"] .cmp-h-badge--old { background: rgba(148, 163, 184, 0.18); color: #E2E8F0; border-color: rgba(148, 163, 184, 0.35); }
+    .cmp-h-badge--mid { justify-self: center; background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); padding: 6px 14px; }
+    .cmp-h-badge--new {
+      justify-self: start; margin-left: 10px;
+      background: linear-gradient(135deg, #0028B8 0%, #0055FF 55%, #0094FF 100%);
+      color: #FFFFFF; box-shadow: 0 6px 18px rgba(0, 68, 255, 0.22);
+    }
+    .cmp-radial-wrap { position: relative; padding: 10px 0; }
+    .cmp-radial-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+    .cmp-orb {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 108px; height: 108px; border-radius: 20px; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      text-align: center; padding: 10px 8px;
+      background: var(--surface-solid);
+      box-shadow: 0 12px 28px rgba(10, 30, 80, 0.10);
+    }
+    .cmp-orb--old { left: 4px; border: 2px solid #CBD5E1; color: #475569; }
+    html[data-theme="dark"] .cmp-orb--old { background: rgba(15, 34, 86, 0.92); border-color: rgba(148, 163, 184, 0.45); color: #CBD5E1; }
+    .cmp-orb--new {
+      right: 4px; border: 2px solid #0077FF; color: #0044CC;
+      box-shadow: 0 12px 30px rgba(0, 85, 255, 0.20), 0 0 0 6px rgba(0, 110, 255, 0.08);
+    }
+    html[data-theme="dark"] .cmp-orb--new { background: rgba(12, 46, 128, 0.94); border-color: #4DA8FF; color: #FFFFFF; }
+    .cmp-orb-ico {
+      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+      font-size: 15px; font-weight: 900;
+    }
+    .cmp-orb--old .cmp-orb-ico { background: rgba(239, 68, 68, 0.14); color: #EF4444; }
+    .cmp-orb--new .cmp-orb-ico { background: linear-gradient(135deg, #0038FF 0%, #00A6FF 100%); color: #FFFFFF; }
+    .cmp-orb span { font-size: 10.5px; font-weight: 800; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.03em; }
+    .cmp-v53-deck {
+      display: flex; flex-direction: column; gap: 14px;
+      position: relative; z-index: 2; padding: 8px 124px;
+    }
+    .cmp-v53-row {
+      display: grid; grid-template-columns: 1fr 236px 1fr; gap: 14px; align-items: center;
+      cursor: pointer; padding: 4px; border-radius: 999px;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+    .cmp-v53-row[data-cmp-idx="0"] .cmp-v53-old,
+    .cmp-v53-row[data-cmp-idx="4"] .cmp-v53-old { margin-left: 34px; }
+    .cmp-v53-row[data-cmp-idx="1"] .cmp-v53-old,
+    .cmp-v53-row[data-cmp-idx="3"] .cmp-v53-old { margin-left: 10px; }
+    .cmp-v53-row[data-cmp-idx="2"] .cmp-v53-old { margin-left: 8px; }
+    .cmp-v53-row[data-cmp-idx="0"] .cmp-v53-new,
+    .cmp-v53-row[data-cmp-idx="4"] .cmp-v53-new { margin-right: 34px; }
+    .cmp-v53-row[data-cmp-idx="1"] .cmp-v53-new,
+    .cmp-v53-row[data-cmp-idx="3"] .cmp-v53-new { margin-right: 10px; }
+    .cmp-v53-row[data-cmp-idx="2"] .cmp-v53-new { margin-right: 8px; }
+    .cmp-br { display: inline; }
+    .cmp-v53-row.is-above, .cmp-v53-row.is-below { opacity: 0.68; transform: scale(0.96); }
+    .cmp-v53-row.is-focus { opacity: 1; transform: scale(1.015); }
+    .cmp-v53-wing {
+      display: flex; align-items: center; gap: 11px; padding: 11px 14px; border-radius: 20px;
+      font-size: 12px; font-weight: 500; line-height: 1.36;
+      transition: font-size 0.3s ease, padding 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cmp-wing-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .cmp-wing-body span { text-wrap: balance; }
+    .cmp-meter { height: 5px; width: 100%; border-radius: 99px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+    .cmp-meter-old { height: 100%; width: 20%; border-radius: 99px; background: linear-gradient(90deg, #EF4444 0%, #F87171 100%); opacity: 0.78; }
+    .cmp-v53-new .cmp-meter { background: rgba(255, 255, 255, 0.22); }
+    .cmp-meter-new { height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #10B981 0%, #00F0FF 65%, #E0FFFF 100%); box-shadow: 0 0 10px rgba(0, 240, 255, 0.60); }
+    .cmp-v53-row.is-focus .cmp-v53-wing {
+      font-size: 13px; font-weight: 800; padding: 13px 16px;
+    }
+    .cmp-axis-wrap {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    }
+    .cmp-chev { flex-shrink: 0; color: var(--muted); opacity: 0.55; transition: all 0.28s ease; }
+    .cmp-chev--new { color: var(--accent); opacity: 0.78; }
+    .cmp-v53-row.is-focus .cmp-chev--old { color: #EF4444; opacity: 1; transform: translateX(2px); }
+    .cmp-v53-row.is-focus .cmp-chev--new { color: #0066FF; opacity: 1; transform: translateX(-2px); }
+    .cmp-v53-old {
+      background: #F1F3F6; border: 1px solid #D8DEE9; color: #475569;
+    }
+    html[data-theme="dark"] .cmp-v53-old {
+      background: rgba(30, 46, 86, 0.85); border-color: rgba(148, 163, 184, 0.32); color: #CBD5E1;
+    }
+    .cmp-v53-new {
+      background: linear-gradient(135deg, #0028B8 0%, #0055FF 54%, #00A3FF 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28); color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(0, 62, 210, 0.20);
+    }
+    .cmp-v53-row.is-focus .cmp-v53-new {
+      box-shadow: 0 12px 28px rgba(0, 72, 255, 0.34);
+    }
+    .cmp-v53-axis {
+      justify-self: center; width: 100%; text-align: center;
+      padding: 10px 14px; border-radius: 999px;
+      background: var(--surface-solid); color: var(--ink);
+      border: 2px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 8%, transparent);
+      font-size: 12px; font-weight: 700; white-space: nowrap; transition: all 0.3s ease;
+    }
+    .cmp-v53-row.is-focus .cmp-v53-axis {
+      background: linear-gradient(135deg, #0038FF 0%, #0077FF 100%);
+      color: #FFFFFF; border-color: transparent;
+      font-size: 13px; font-weight: 800; padding: 11px 16px; white-space: nowrap;
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent), 0 10px 24px rgba(0, 68, 255, 0.28);
+    }
+    .cmp-trend {
+      width: 34px; height: 34px; border-radius: 999px; flex-shrink: 0;
+      display: grid; place-items: center;
+    }
+    .cmp-trend--down { background: rgba(239, 68, 68, 0.16); color: #EF4444; border: 1.5px solid rgba(239, 68, 68, 0.42); }
+    .cmp-trend--up { background: rgba(16, 185, 129, 0.26); color: #34D399; border: 1.5px solid rgba(52, 211, 153, 0.62); box-shadow: 0 0 12px rgba(16, 185, 129, 0.28); }
+    @media (max-width: 960px) {
+      .cmp-v53-stage { padding: 14px 8px; border-radius: 20px; }
+      .cmp-v53-head { padding: 0 0 10px; grid-template-columns: 1fr auto 1fr; gap: 4px; margin-bottom: 10px; }
+      .cmp-h-badge { font-size: 8.4px; padding: 4px 6px; gap: 3px; letter-spacing: 0.01em; white-space: nowrap; }
+      .cmp-h-badge svg { width: 10px; height: 10px; flex-shrink: 0; }
+      .cmp-h-badge--old { justify-self: end; margin: 0; }
+      .cmp-h-badge--new { justify-self: start; margin: 0; }
+      .cmp-h-badge--mid { font-size: 8.4px; padding: 4px 7px; }
+      .cmp-orb, .cmp-chev { display: none; }
+      .cmp-radial-wrap { padding: 4px 0; }
+      .cmp-v53-deck { padding: 2px 0; gap: 8px; }
+      .cmp-v53-row {
+        grid-template-columns: minmax(0, 1fr) 74px minmax(0, 1fr);
+        gap: 6px; padding: 2px 0; border: none; border-radius: 0;
+      }
+      .cmp-v53-row .cmp-v53-old,
+      .cmp-v53-row .cmp-v53-new { margin: 0 !important; }
+      .cmp-v53-wing {
+        padding: 8px 8px; border-radius: 14px; gap: 6px; align-items: center;
+        font-size: 9.6px; line-height: 1.28;
+      }
+      .cmp-wing-body span { text-wrap: balance; }
+      .cmp-br { display: none; }
+      .cmp-v53-row.is-focus .cmp-v53-wing {
+        font-size: 10.3px; font-weight: 800; padding: 9px 8px;
+      }
+      .cmp-meter { height: 3.5px; }
+      .cmp-v53-axis {
+        padding: 6px 5px; font-size: 8.6px; line-height: 1.22; white-space: normal !important; text-wrap: balance; border-width: 1.5px;
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 8%, transparent);
+      }
+      .cmp-v53-row.is-focus .cmp-v53-axis {
+        font-size: 9px; padding: 7px 5px; white-space: normal !important;
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent), 0 6px 14px rgba(0, 68, 255, 0.22);
+      }
+      .cmp-trend { width: 18px; height: 18px; margin-top: 0; align-self: center; }
+      .cmp-trend svg { width: 10px; height: 10px; }
+    }
+
   </style>
 </head>
 <body class="hide-mkt-notes fx-ascii-on fx-hub-glide fx-soc-bento fx-tiles-on fx-ai-motion">
@@ -2374,13 +2755,55 @@
 
         <div class="cmp-divider">
           <div class="cmp-diagram" id="cmpDiagram">
-            <h3 style="margin-bottom:4px;" data-i18n="cmpTitle">Chuyển đổi từ OOH Truyền thống sang Vietnam DOOH&nbsp;Platform</h3>
-            <div class="cmp-col-labels">
-              <div class="cmp-col-old" data-i18n="cmpColOld">– OOH Truyền thống (Thủ công &amp; Rời rạc)</div>
-              <div></div>
-              <div class="cmp-col-new">✓ ppDOOH Platform (<span data-i18n="cmpColNew">Tự động &amp; Minh bạch</span>)</div>
+            <h3 style="margin-bottom:4px;">Chuyển đổi từ OOH Truyền thống sang pDOOH&nbsp;Platform</h3>
+            <div class="cmp-v53-stage">
+              <div class="cmp-v53-head">
+                <div class="cmp-h-badge cmp-h-badge--old"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg><span>OOH Truyền thống</span></div>
+                <div class="cmp-h-badge cmp-h-badge--mid">So sánh</div>
+                <div class="cmp-h-badge cmp-h-badge--new"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m0 0l-6 6m6-6l6 6"/></svg><span>pDOOH Platform</span></div>
+              </div>
+              <div class="cmp-radial-wrap">
+                <svg class="cmp-radial-svg" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="cmpFanOld" cx="15%" cy="50%" r="55%">
+                      <stop offset="0%" stop-color="rgba(148,163,184,0.16)"/>
+                      <stop offset="100%" stop-color="rgba(148,163,184,0.01)"/>
+                    </radialGradient>
+                    <radialGradient id="cmpFanNew" cx="85%" cy="50%" r="55%">
+                      <stop offset="0%" stop-color="rgba(0,102,255,0.18)"/>
+                      <stop offset="100%" stop-color="rgba(0,102,255,0.01)"/>
+                    </radialGradient>
+                    <linearGradient id="cmpArcGradOld" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="rgba(148,163,184,0)"/>
+                      <stop offset="22%" stop-color="rgba(148,163,184,0.45)"/>
+                      <stop offset="50%" stop-color="rgba(148,163,184,0.72)"/>
+                      <stop offset="78%" stop-color="rgba(148,163,184,0.45)"/>
+                      <stop offset="100%" stop-color="rgba(148,163,184,0)"/>
+                    </linearGradient>
+                    <linearGradient id="cmpArcGradNew" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="rgba(0,102,255,0)"/>
+                      <stop offset="22%" stop-color="rgba(0,102,255,0.48)"/>
+                      <stop offset="50%" stop-color="rgba(0,136,255,0.80)"/>
+                      <stop offset="78%" stop-color="rgba(0,102,255,0.48)"/>
+                      <stop offset="100%" stop-color="rgba(0,102,255,0)"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 90 250 L 340 20 A 260 230 0 0 1 340 480 Z" fill="url(#cmpFanOld)"/>
+                  <path d="M 330 24 A 245 225 0 0 0 330 476" fill="none" stroke="url(#cmpArcGradOld)" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M 1110 250 L 860 20 A 260 230 0 0 0 860 480 Z" fill="url(#cmpFanNew)"/>
+                  <path d="M 870 24 A 245 225 0 0 1 870 476" fill="none" stroke="url(#cmpArcGradNew)" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+                <div class="cmp-orb cmp-orb--old">
+                  <img class="cmp-orb-img" src="assets/icons/36_cmp_traditional_ooh.webp" alt="" />
+                  <span>OOH Truyền thống</span>
+                </div>
+                <div class="cmp-orb cmp-orb--new">
+                  <img class="cmp-orb-img" src="assets/icons/37_cmp_pdooh_platform.webp" alt="" />
+                  <span>pDOOH Platform</span>
+                </div>
+                <div class="cmp-v53-deck" id="cmpRows"></div>
+              </div>
             </div>
-            <div class="cmp-rows" id="cmpRows"><div class="cmp-item-card"><div class="cmp-row"><div class="cmp-wing cmp-wing--old"><span class="cmp-mobile-badge cmp-mobile-badge--old">OOH Truyền thống</span><span>– Quản lý rời rạc, thiếu dữ liệu tổng thể</span><div class="cmp-bar"><div class="cmp-bar-fill-old"></div></div></div><div class="cmp-axis"><span>Quản lý &amp; Giám sát</span><span>→</span></div><div class="cmp-wing cmp-wing--new"><span class="cmp-mobile-badge cmp-mobile-badge--new">ppDOOH Platform</span><span>✓ Tập trung, phân quyền &amp; minh bạch dữ liệu</span><div class="cmp-bar"><div class="cmp-bar-fill-new"></div></div></div></div></div><div class="cmp-item-card"><div class="cmp-row"><div class="cmp-wing cmp-wing--old"><span class="cmp-mobile-badge cmp-mobile-badge--old">OOH Truyền thống</span><span>– Mua bán thủ công theo từng vị trí</span><div class="cmp-bar"><div class="cmp-bar-fill-old"></div></div></div><div class="cmp-axis"><span>Mô hình bán hàng</span><span>→</span></div><div class="cmp-wing cmp-wing--new"><span class="cmp-mobile-badge cmp-mobile-badge--new">ppDOOH Platform</span><span>✓ SSP / DSP, đấu giá RTB &amp; định giá linh hoạt</span><div class="cmp-bar"><div class="cmp-bar-fill-new"></div></div></div></div></div><div class="cmp-item-card"><div class="cmp-row"><div class="cmp-wing cmp-wing--old"><span class="cmp-mobile-badge cmp-mobile-badge--old">OOH Truyền thống</span><span>– Ước lượng lưu lượng thủ công</span><div class="cmp-bar"><div class="cmp-bar-fill-old"></div></div></div><div class="cmp-axis"><span>Đo lường hiệu quả</span><span>→</span></div><div class="cmp-wing cmp-wing--new"><span class="cmp-mobile-badge cmp-mobile-badge--new">ppDOOH Platform</span><span>✓ Metric chuẩn hóa Digital theo thời gian thực</span><div class="cmp-bar"><div class="cmp-bar-fill-new"></div></div></div></div></div><div class="cmp-item-card"><div class="cmp-row"><div class="cmp-wing cmp-wing--old"><span class="cmp-mobile-badge cmp-mobile-badge--old">OOH Truyền thống</span><span>– Vận hành phân tán, khó kiểm soát</span><div class="cmp-bar"><div class="cmp-bar-fill-old"></div></div></div><div class="cmp-axis"><span>Vận hành hệ thống</span><span>→</span></div><div class="cmp-wing cmp-wing--new"><span class="cmp-mobile-badge cmp-mobile-badge--new">ppDOOH Platform</span><span>✓ Giám sát, cảnh báo &amp; điều khiển từ xa</span><div class="cmp-bar"><div class="cmp-bar-fill-new"></div></div></div></div></div><div class="cmp-item-card"><div class="cmp-row"><div class="cmp-wing cmp-wing--old"><span class="cmp-mobile-badge cmp-mobile-badge--old">OOH Truyền thống</span><span>– Ảnh chụp nghiệm thu thủ công</span><div class="cmp-bar"><div class="cmp-bar-fill-old"></div></div></div><div class="cmp-axis"><span>Nghiệm thu chiến dịch</span><span>→</span></div><div class="cmp-wing cmp-wing--new"><span class="cmp-mobile-badge cmp-mobile-badge--new">ppDOOH Platform</span><span>✓ Hình ảnh, Log phát sóng &amp; Proof of Play</span><div class="cmp-bar"><div class="cmp-bar-fill-new"></div></div></div></div></div></div>
           </div>
         </div>
       </div>
@@ -2575,7 +2998,7 @@
     function safeGetSS(k) { try { return safeGetSS(k); } catch(e) { return null; } }
     function safeSetSS(k, v) { try { safeSetSS(k, v); } catch(e) {} }
     function safeRemSS(k) { try { safeRemSS(k); } catch(e) {} }
-    const DEFAULT_PROFILE_DATA = /*__DATA_START__*/{"meta": {"year": "2027", "companyName": "CENTRALINK", "legalName": "CÔNG TY CỔ PHẦN CENTRALINK MEDIA", "theme": "clean-tech", "tagline": "Kết nối hệ sinh thái\nNâng tầm DOOH Việt", "heroEyebrow": "HỒ SƠ NĂNG LỰC DOANH NGHIỆP", "heroTitle": "CENTRALINK\nPROFILE 2027", "heroLead": "Centralink tiên phong tại thị trường Việt Nam trong xây dựng và vận hành pDOOH Platform (Programmatic Digital OOH) — ứng dụng nền tảng công nghệ Programmatic để tối ưu quản trị quảng cáo ngoài trời: Booking, Kết nối, Vận hành, Kiểm soát và Đo lường minh bạch chuẩn Digital.", "website": "https://centralink.vn/", "hotline": "028 35122333", "address": "Số 9A Tôn Đức Thắng, P. Sài Gòn, TP. HCM", "qrUrl": "https://centralink.vn/", "mktNoteIntro": "pDOOH Platform — Chuẩn kết nối chung cho hệ sinh thái quảng cáo ngoài trời", "kpis": [{"val": "500", "suf": "+", "label": "Billboards & Màn hình LED"}, {"val": "34", "suf": "", "label": "Tỉnh thành phủ sóng"}, {"val": "300", "suf": "M+", "label": "Lượt tiếp cận mỗi ngày"}, {"val": "200", "suf": "+", "label": "Đối tác & Khách hàng"}], "manifesto": {"r1Left": "CENTRALINK", "r1Right": "TIÊN PHONG DOOH", "r2": "KIẾN TẠO CHUẨN KẾT NỐI  DẪN DẮT TĂNG TRƯỞNG", "r3": "TRUYỀN THÔNG  TẠI VIỆT NAM"}, "marquee": ["CENTRALINK", "pDOOH PLATFORM", "TIÊN PHONG DOOH", "200+ ĐỐI TÁC", "300 TRIỆU+ LƯỢT TIẾP CẬN / NGÀY", "34 TỈNH THÀNH", "500+ BILLBOARDS & BIG LED", "TRỤ LED 5G THÔNG MINH", "HÀNG RÀO HOARDINGS", "DRONE SHOW 1.000+", "3D MAPPING", "VẠN XUÂN AWARDS 2026"], "awardPhoto": "assets/photos/bangkhen-2026.webp", "awardLead": "CENTRALINK vinh dự nhận Bằng khen của Bộ trưởng Bộ Văn hóa, Thể thao & Du lịch trong công tác tổ chức Giải thưởng Quảng cáo Sáng tạo Việt Nam 2026 (Vạn Xuân Awards)."}, "advantages": [{"icon": "assets/icons/05_booking_contract_quote.webp", "value": "TIÊN PHONG", "label": "Ứng dụng Programmatic xây dựng nền tảng pDOOH Platform tại Việt Nam với mức an toàn thông tin cấp độ 3"}, {"icon": "assets/icons/07_target_audience_ooh.webp", "value": "200+", "label": "Đối tác, khách hàng lớn trong nước và quốc tế tin tưởng hợp tác"}, {"icon": "assets/icons/06_traffic_impressions_eye.webp", "value": "300 Triệu+", "label": "Lượt tiếp cận hệ thống bảng biển trên toàn quốc mỗi ngày"}, {"icon": "assets/icons/00_folder_chart.webp", "value": "100+", "label": "Chuyên viên và kỹ sư giàu kinh nghiệm, chuyên nghiệp và nhiệt huyết"}, {"icon": "assets/icons/03_ooh_location_map_pin.webp", "value": "34 Tỉnh thành", "label": "Hệ thống bảng biển phủ sóng toàn quốc tại các trục giao thông trọng điểm"}], "milestones": [{"year": "2026", "title": "Đơn vị tham gia tổ chức Giải thưởng QCST VN — Vạn Xuân Awards", "desc": "Centralink Media vinh dự nhận Bằng khen của Bộ trưởng Bộ Văn hóa, Thể thao & Du lịch năm 2026.", "photo": "assets/photos/milestone_vanxuan_2026.webp", "highlight": true}, {"year": "2025", "title": "Lễ khánh thành Tuyến Metro Bến Thành – Suối Tiên", "desc": "09/03/2025 — Đón hơn 200 khách mời là Đại sứ, Tổng Lãnh sự Nhật Bản và lãnh đạo cấp cao.", "photo": "assets/photos/events_1.webp"}, {"year": "2025", "title": "Lễ khai trương Nhà ga T3 Sân bay Tân Sơn Nhất", "desc": "19/04/2025 — Sự kiện trọng điểm có sự tham dự của Thủ tướng Chính phủ và nguyên thủ quốc gia.", "photo": "assets/photos/milestone_6.webp"}, {"year": "2023", "title": "Mở đầu kỷ nguyên Booking OOH trên ứng dụng di động", "desc": "Có mặt trên Google Play & App Store, số hóa quy trình đặt bảng ngoài trời.", "photo": "assets/photos/milestone_2.webp"}, {"year": "2022", "title": "Tổ chức sự kiện Drone Show đầu tiên tại Việt Nam", "desc": "Công viên Bến Bạch Đằng, TP. HCM — cột mốc trình diễn ánh sáng trên không.", "photo": "assets/photos/milestone_5.webp"}, {"year": "2021", "title": "Màn hình LED 3D đầu tiên và lớn nhất tại Việt Nam", "desc": "Vị trí Mũi Tấn, Quy Nhơn — mở ra xu hướng DOOH 3D ngoài trời.", "photo": "assets/photos/milestone_3.webp"}, {"year": "2017", "title": "Tổ chức thành công các sự kiện, Đại nhạc hội quy mô lớn", "desc": "Vũng Tàu & TP. HCM với hàng chục nghìn khán giả tham dự.", "photo": "assets/photos/milestone_4.webp"}], "ecosystemHub": [{"id": "billboard", "title": "01. Billboard", "sub": "500+ vị trí toàn quốc", "desc": "Hệ thống Billboard tấm lớn tại các trục đường cửa ngõ, quốc lộ và đại lộ trung tâm phủ sóng 34 tỉnh thành.", "url": "https://centralink.vn/loai-hinh/billboard-1"}, {"id": "big-led", "title": "02. Big LED", "sub": "Giao lộ vàng & LED 3D", "desc": "Màn hình Big LED độ phân giải cao và LED cong 3D tại các vòng xoay trung tâm, tiếp cận 300K–1M+ lượt/ngày.", "url": "https://centralink.vn/loai-hinh/big-led-2"}, {"id": "led-5g", "title": "03. Trụ LED 5G", "sub": "5G + Wi-Fi đô thị", "desc": "Trụ LED 5G thông minh tích hợp Wi-Fi công cộng và tiện ích tra cứu tại khu dân cư, bệnh viện, trường học.", "url": "https://centralink.vn/loai-hinh/tru-led-5g-6"}, {"id": "pano", "title": "04. Pano Quảng Cáo", "sub": "Trục đường huyết mạch", "desc": "Mạng lưới Pano ốp tường phủ rộng tại các ngã tư, vòng xoay trọng điểm, chiếu sáng LED nổi bật 24/7.", "url": "https://centralink.vn/loai-hinh/pano-7"}, {"id": "hoarding", "title": "05. Hàng Rào Công Trình", "sub": "Hoardings trung tâm Q.1", "desc": "Hoardings kích thước cực lớn tại Lê Duẩn, Nguyễn Huệ, công trường Mê Linh, chân cầu Ba Son.", "url": "https://centralink.vn/loai-hinh/hang-rao-8"}, {"id": "streetlight", "title": "06. Đèn Đường Nghệ Thuật", "sub": "Chiếu sáng cảnh quan", "desc": "Giải pháp quảng cáo kết hợp nghệ thuật chiếu sáng đô thị, nâng tầm cảnh quan thành phố và thương hiệu tài trợ.", "url": "https://centralink.vn/#tu-van-nhanh"}, {"id": "design-build", "title": "07. Thiết Kế & Thi Công", "sub": "Giải pháp trọn gói", "desc": "Thiết kế và thi công trọn gói hộp đèn logo tòa nhà, bảng hiệu dự án, cột LED thông tin và booth sự kiện.", "url": "https://centralink.vn/loai-hinh/logo-9"}, {"id": "vec-led", "title": "08. LED Trung Tâm VEC", "sub": "48 màn hình quy mô lớn", "desc": "Hệ thống 48 màn hình LED (12 outdoor, 36 indoor) tại Trung tâm Hội chợ Triển lãm Quốc gia VEC, Hà Nội.", "url": "https://centralink.vn/#tu-van-nhanh"}], "products": [{"id": "billboard", "name": "Hệ thống Billboard Tấm Lớn", "shortTag": "500+ Vị trí toàn quốc", "goals": ["nationwide", "city-center"], "cities": ["hcm", "hanoi", "danang", "provinces"], "icon": "assets/icons/01_outdoor_led_billboard.webp", "bookingUrl": "https://centralink.vn/loai-hinh/billboard-1", "summary": "Vị trí cửa ngõ thành phố, quốc lộ, tầm nhìn xa trên 500m với diện tích lớn từ 50m² đến trên 200m².", "specs": ["Quy mô: 500+ Billboards/LEDs phủ 34 tỉnh thành", "Phân bổ: TP.HCM (300+), Hà Nội (150+), Đà Nẵng (50+), Cần Thơ (35+), Hải Phòng (20+)", "Tầm nhìn: Xa trên 500m, đón đầu lưu lượng giao thông liên tục", "Kết nối: Đấu nối trực tiếp lên pDOOH Platform để kiểm tra lịch trống"], "photos": ["assets/photos/pano_1.webp", "assets/photos/pano_4.webp", "assets/photos/pano_b_1.webp", "assets/photos/pano_b_4.webp"], "visible": true}, {"id": "big-led", "name": "Màn hình Big LED & LED 3D", "shortTag": "Giao lộ vàng — 300K–1M lượt/ngày", "goals": ["city-center", "nationwide"], "cities": ["hcm", "hanoi", "danang"], "icon": "assets/icons/02_3d_corner_led_screen.webp", "bookingUrl": "https://centralink.vn/loai-hinh/big-led-2", "summary": "Màn hình LED độ phân giải cao và LED cong 3D tại các vòng xoay, đại lộ trung tâm, hỗ trợ phát sóng theo khung giờ & Proof of Play.", "specs": ["Lưu lượng: 300.000 đến 1.000.000+ lượt tiếp cận/ngày", "Định dạng: TVC 15s/30s, hỗ trợ nội dung 3D Naked-Eye", "Vận hành: Điều khiển từ xa, giám sát real-time, xuất Log phát sóng NĐ 342/2025", "Định giá: Linh hoạt theo gói tuần/tháng hoặc Programmatic RTB"], "photos": ["assets/photos/led_caravelle_1a.webp", "assets/photos/pano_3.webp", "assets/photos/pano_b_2.webp", "assets/photos/pano_b_3.webp"], "visible": true}, {"id": "pano", "name": "Hệ thống Pano Quảng Cáo", "shortTag": "Trục đường huyết mạch", "goals": ["nationwide", "city-center"], "cities": ["hcm", "hanoi", "danang", "provinces"], "icon": "assets/icons/03_ooh_location_map_pin.webp", "bookingUrl": "https://centralink.vn/loai-hinh/pano-7", "summary": "Mạng lưới Pano ốp tường phủ dày đặc tại các ngã tư, vòng xoay và trục giao thông trọng điểm trên toàn quốc.", "specs": ["Vị trí: Ngã tư trung tâm, mặt tiền tòa nhà đắc địa", "Hiển thị: 24/7 với hệ thống đèn pha LED chiếu sáng ban đêm", "Thi công: Bạt Hiflex / bạt 3M xuyên sáng chuẩn kỹ thuật an toàn", "Quản lý: Theo dõi hợp đồng và lịch bảo trì tập trung"], "photos": ["assets/photos/pano_b_1.webp", "assets/photos/pano_1.webp", "assets/photos/pano_4.webp"], "visible": true}, {"id": "led-5g", "name": "Trụ LED 5G Thông Minh", "shortTag": "5G + Wi-Fi — Tương tác đô thị", "goals": ["urban-5g", "city-center"], "cities": ["hcm", "hanoi"], "icon": "assets/icons/09_vertical_led_standee.webp", "bookingUrl": "https://centralink.vn/loai-hinh/tru-led-5g-6", "summary": "Tích hợp phát sóng 5G, Wi-Fi miễn phí và màn hình LED dọc sắc nét tại khu dân cư, bệnh viện, trường học, văn phòng.", "specs": ["Kết nối: Phát sóng 5G tốc độ cao & cung cấp Wi-Fi công cộng", "Tiện ích: Tích hợp tra cứu dịch vụ công, bản đồ, xe buýt, tin tức", "Mạng lưới: 200+ trụ tại các trục đường nội đô đông đúc", "Ứng dụng: Phù hợp chiến dịch O2O, quét QR, kích hoạt người dùng tại điểm"], "photos": ["assets/photos/led5g_1.webp", "assets/photos/led5g_b_1.webp", "assets/photos/led5g_b_2.webp", "assets/photos/led5g_b_3.webp"], "visible": true}, {"id": "hoarding", "name": "Hàng Rào Công Trình (Hoardings)", "shortTag": "Kích thước cực lớn — Trung tâm Q.1", "goals": ["city-center"], "cities": ["hcm", "hanoi"], "icon": "assets/icons/11_hoarding_fence.webp", "bookingUrl": "https://centralink.vn/loai-hinh/hang-rao-8", "summary": "Hoardings mặt tiền dài tại Lê Duẩn, Nguyễn Huệ, công trường Mê Linh, Tố Hữu (chân cầu Ba Son) giúp thương hiệu chiếm lĩnh tầm nhìn.", "specs": ["Vị trí vàng: Lê Duẩn, Nguyễn Huệ, Mê Linh, chân cầu Ba Son...", "Diện tích: Mặt dựng kéo dài hàng chục đến hàng trăm mét", "Hiệu quả: Tạo độ phủ thương hiệu áp đảo tại khu vực lõi trung tâm", "Thi công: Khung thép gia cố chắc chắn, hoàn thiện thẩm mỹ cao"], "photos": ["assets/photos/hoarding_1.webp", "assets/photos/hoarding_b_1.webp", "assets/photos/hoarding_b_2.webp", "assets/photos/hoarding_b_3.webp"], "visible": true}, {"id": "design-build", "name": "Thiết Kế & Thi Công Quảng Cáo", "shortTag": "Giải pháp trọn gói", "goals": ["urban-5g", "city-center"], "cities": ["hcm", "hanoi", "provinces"], "icon": "assets/icons/05_booking_contract_quote.webp", "bookingUrl": "https://centralink.vn/loai-hinh/logo-9", "summary": "Thiết kế và thi công trọn gói hộp đèn logo tòa nhà, bảng chắn công trình, bảng hiệu dự án, cột LED thông tin và booth trưng bày.", "specs": ["Hạng mục: Logo tòa nhà, hộp đèn, bảng hiệu dự án, booth sự kiện", "Quy trình: Khảo sát kết cấu → Thiết kế 3D/CAD → Xin phép → Thi công & Bảo hành", "Tiêu chuẩn: Đảm bảo an toàn kết cấu gió bão & thẩm mỹ kiến trúc"], "photos": ["assets/photos/designbuild_1.webp", "assets/photos/designbuild_2.webp", "assets/photos/designbuild_3.webp"], "visible": true}, {"id": "streetlight", "name": "Đèn Đường Nghệ Thuật", "shortTag": "Chiếu sáng cảnh quan đô thị", "goals": ["urban-5g", "city-center"], "cities": ["hcm", "hanoi", "danang"], "icon": "assets/icons/12_artistic_streetlight.webp", "bookingUrl": "https://centralink.vn/#tu-van-nhanh", "summary": "Giải pháp quảng cáo kết hợp nghệ thuật chiếu sáng đô thị, nâng tầm cảnh quan thành phố và hình ảnh thương hiệu tài trợ.", "specs": ["Đối tác tiêu biểu đã triển khai: BIDV, HDBank, Viettel, VietinBank, Saigon Co.op, MobiFone", "Giá trị: Kết hợp truyền thông thương hiệu & đóng góp mỹ quan đô thị", "Triển khai: Tuyến đường trung tâm, dịp lễ hội và sự kiện lớn"], "photos": ["assets/photos/streetlight_panoramic.webp", "assets/photos/streetlight_night.webp"], "visible": true}, {"id": "vec-led", "name": "48 Màn Hình LED Trung Tâm VEC", "shortTag": "12 Outdoor + 36 Indoor — Hà Nội", "goals": ["events-btl", "nationwide"], "cities": ["hanoi"], "icon": "assets/icons/13_vec_led_screens.webp", "bookingUrl": "https://centralink.vn/#tu-van-nhanh", "summary": "Hệ thống 48 màn hình LED (12 outdoor, 36 indoor) tại Trung tâm Hội chợ Triển lãm Quốc gia VEC — tâm điểm các đại nhạc hội và triển lãm quốc gia.", "specs": ["Quy mô: 12 màn hình LED Outdoor + 36 màn hình LED Indoor", "Sự kiện lớn: 8Wonder, V-Concert, Triển lãm Thành tựu Đất nước 80 năm..."], "photos": ["assets/photos/vec_1.webp", "assets/photos/vec_2.webp", "assets/photos/vec_3.webp", "assets/photos/vec_4.webp"], "visible": true}], "btl": [{"id": "drone-show", "name": "Trình Diễn Drone Nghệ Thuật", "badge": "1.000+ Drones", "desc": "Sở hữu hơn 1.000 drones, Centralink mang đến dịch vụ trình diễn ánh sáng trên không đồng bộ nghệ thuật thị giác và sân khấu.", "photo": "assets/photos/drone_1.webp", "bookingUrl": "https://centralink.vn/#tu-van-nhanh", "note": ""}, {"id": "3d-mapping", "name": "3D Mapping Công Trình", "badge": "Ảnh mới 2026", "desc": "Biến công trình lịch sử và kiến trúc thành không gian kể chuyện sống động bằng ngôn ngữ ánh sáng, lồng ghép thương hiệu tinh tế.", "photo": "assets/photos/mapping-1.webp", "bookingUrl": "https://centralink.vn/#tu-van-nhanh", "note": ""}, {"id": "events", "name": "Tổ Chức Sự Kiện Trọn Gói", "badge": "Trọn gói A–Z", "desc": "Từ tư vấn concept, sản xuất thi công đến điều phối vận hành và truyền thông cho đại nhạc hội, lễ khánh thành, lễ trao giải.", "photo": "assets/photos/events_1.webp", "bookingUrl": "https://centralink.vn/#tu-van-nhanh", "note": ""}, {"id": "van-xuan", "name": "Vạn Xuân Awards 2026", "badge": "Đơn vị phối hợp thực hiện", "desc": "Giải thưởng Quảng cáo Sáng tạo Việt Nam — thuộc Đề án quốc gia do Bộ VH-TT&DL, UBND TP.HCM & Hiệp hội Quảng cáo Việt Nam đồng tổ chức.", "photo": "assets/photos/vanxuan-1.webp", "bookingUrl": "https://centralink.vn/#tu-van-nhanh", "note": ""}], "partnerLogos": ["assets/partners/logo_01.webp", "assets/partners/logo_02.webp", "assets/partners/logo_03.webp", "assets/partners/logo_04.webp", "assets/partners/logo_05.webp", "assets/partners/logo_06.webp", "assets/partners/logo_07.webp", "assets/partners/logo_08.webp", "assets/partners/logo_09.webp", "assets/partners/logo_10.webp", "assets/partners/logo_100.webp", "assets/partners/logo_101.webp", "assets/partners/logo_102.webp", "assets/partners/logo_103.webp", "assets/partners/logo_104.webp", "assets/partners/logo_105.webp", "assets/partners/logo_106.webp", "assets/partners/logo_107.webp", "assets/partners/logo_108.webp", "assets/partners/logo_109.webp", "assets/partners/logo_11.webp", "assets/partners/logo_110.webp", "assets/partners/logo_111.webp", "assets/partners/logo_112.webp", "assets/partners/logo_113.webp", "assets/partners/logo_114.webp", "assets/partners/logo_115.webp", "assets/partners/logo_116.webp", "assets/partners/logo_117.webp", "assets/partners/logo_118.webp", "assets/partners/logo_119.webp", "assets/partners/logo_12.webp", "assets/partners/logo_120.webp", "assets/partners/logo_121.webp", "assets/partners/logo_122.webp", "assets/partners/logo_124.webp", "assets/partners/logo_125.webp", "assets/partners/logo_126.webp", "assets/partners/logo_127.webp", "assets/partners/logo_13.webp", "assets/partners/logo_14.webp", "assets/partners/logo_15.webp", "assets/partners/logo_16.webp", "assets/partners/logo_17.webp", "assets/partners/logo_18.webp", "assets/partners/logo_19.webp", "assets/partners/logo_20.webp", "assets/partners/logo_21.webp", "assets/partners/logo_22.webp", "assets/partners/logo_23.webp", "assets/partners/logo_24.webp", "assets/partners/logo_25.webp", "assets/partners/logo_26.webp", "assets/partners/logo_27.webp", "assets/partners/logo_28.webp", "assets/partners/logo_29.webp", "assets/partners/logo_30.webp", "assets/partners/logo_31.webp", "assets/partners/logo_32.webp", "assets/partners/logo_33.webp", "assets/partners/logo_34.webp", "assets/partners/logo_35.webp", "assets/partners/logo_36.webp", "assets/partners/logo_37.webp", "assets/partners/logo_38.webp", "assets/partners/logo_39.webp", "assets/partners/logo_40.webp", "assets/partners/logo_41.webp", "assets/partners/logo_42.webp", "assets/partners/logo_43.webp", "assets/partners/logo_44.webp", "assets/partners/logo_45.webp", "assets/partners/logo_46.webp", "assets/partners/logo_47.webp", "assets/partners/logo_48.webp", "assets/partners/logo_49.webp", "assets/partners/logo_50.webp", "assets/partners/logo_51.webp", "assets/partners/logo_52.webp", "assets/partners/logo_53.webp", "assets/partners/logo_54.webp", "assets/partners/logo_55.webp", "assets/partners/logo_56.webp", "assets/partners/logo_57.webp", "assets/partners/logo_58.webp", "assets/partners/logo_59.webp", "assets/partners/logo_60.webp", "assets/partners/logo_61.webp", "assets/partners/logo_62.webp", "assets/partners/logo_63.webp", "assets/partners/logo_64.webp", "assets/partners/logo_65.webp", "assets/partners/logo_66.webp", "assets/partners/logo_67.webp", "assets/partners/logo_68.webp", "assets/partners/logo_69.webp", "assets/partners/logo_70.webp", "assets/partners/logo_71.webp", "assets/partners/logo_72.webp", "assets/partners/logo_73.webp", "assets/partners/logo_74.webp", "assets/partners/logo_75.webp", "assets/partners/logo_76.webp", "assets/partners/logo_77.webp", "assets/partners/logo_78.webp", "assets/partners/logo_79.webp", "assets/partners/logo_80.webp", "assets/partners/logo_81.webp", "assets/partners/logo_82.webp", "assets/partners/logo_83.webp", "assets/partners/logo_84.webp", "assets/partners/logo_85.webp", "assets/partners/logo_86.webp", "assets/partners/logo_87.webp", "assets/partners/logo_88.webp", "assets/partners/logo_89.webp", "assets/partners/logo_90.webp", "assets/partners/logo_91.webp", "assets/partners/logo_92.webp", "assets/partners/logo_93.webp", "assets/partners/logo_94.webp", "assets/partners/logo_95.webp", "assets/partners/logo_96.webp", "assets/partners/logo_97.webp", "assets/partners/logo_98.webp", "assets/partners/logo_99.webp"], "vanXuanPhotos": [{"photo": "assets/photos/vanxuan-1.webp", "caption": "Giải thưởng Quảng cáo Sáng tạo Việt Nam — Vạn Xuân Awards 2026", "captionEn": "Vietnam Creative Advertising Awards — Van Xuan Awards 2026"}, {"photo": "assets/photos/vanxuan-2.webp", "caption": "Đơn vị phối hợp tổ chức & vận hành hệ thống truyền thông ngoài trời", "captionEn": "Co-organizing Partner & Nationwide DOOH Media Network Operator"}], "en": {"meta": {"heroEyebrow": "CORPORATE PROFILE", "heroTitle": "CENTRALINK PROFILE 2027", "heroLead": "Centralink pioneers Vietnam's pDOOH Platform (Programmatic Digital OOH) — applying Programmatic technology to streamline out-of-home advertising governance: Booking, Connectivity, Operations, Control, and Digital-grade measurement.", "tagline": "Connecting the Ecosystem — Elevating Vietnam DOOH", "address": "9A Ton Duc Thang St., Saigon Ward, HCMC"}, "advantages": [{"value": "PIONEER", "label": "Applying Programmatic technology to build Vietnam's pDOOH Platform with Level 3 Information Security"}, {"value": "200+", "label": "Major domestic and international brands & partners trusting our network"}, {"value": "300M+", "label": "Daily impressions across our nationwide billboard & LED network"}, {"value": "100+", "label": "Experienced engineers and OOH specialists dedicated to execution"}, {"value": "34 Provinces", "label": "Nationwide media coverage across Vietnam's key traffic arteries"}], "ecosystemHub": {"billboard": {"title": "01. Billboard", "sub": "500+ nationwide sites", "desc": "Large-format roadside and highway billboards across key gateways and central boulevards in 34 provinces."}, "big-led": {"title": "02. Big LED", "sub": "Prime junctions & 3D LED", "desc": "High-resolution Big LED and 3D curved LED screens at central roundabouts, reaching 300K–1M+ daily views."}, "led-5g": {"title": "03. Smart 5G LED Poles", "sub": "5G + Urban Wi-Fi", "desc": "Smart 5G LED kiosks integrating public Wi-Fi and civic utilities across residential hubs, hospitals, and campuses."}, "pano": {"title": "04. Advertising Pano", "sub": "Arterial corridors", "desc": "Dense wall-mounted Pano network at major intersections and roundabouts with 24/7 high-lumen LED lighting."}, "hoarding": {"title": "05. Construction Hoardings", "sub": "District 1 prime frontage", "desc": "Ultra-wide hoardings on Le Duan, Nguyen Hue, Me Linh Square, and Ba Son Bridge approach."}, "streetlight": {"title": "06. Artistic Street Lighting", "sub": "Urban landscape lighting", "desc": "Brand-sponsored urban light art installations elevating cityscapes and brand prestige."}, "design-build": {"title": "07. Design & Build", "sub": "Turnkey OOH fabrication", "desc": "End-to-end design and fabrication of rooftop building logos, project signage, LED totems, and event booths."}, "vec-led": {"title": "08. VEC Central LEDs", "sub": "48 large-scale screens", "desc": "48-screen LED network (12 outdoor, 36 indoor) at the Vietnam Exhibition Center (VEC), Hanoi."}}, "products": {"billboard": {"name": "Large-Format Billboard Network", "shortTag": "500+ Nationwide Sites", "summary": "Prime city-gateway and highway locations with >500m long-range visibility and display areas from 50m² to 200m²+.", "specs": ["Scale: 500+ Billboards & LEDs across 34 provinces", "Distribution: HCMC (300+), Hanoi (150+), Da Nang (50+), Can Tho (35+), Hai Phong (20+)", "Visibility: Over 500m unobstructed sightline capturing continuous traffic flow", "Connectivity: Directly integrated with Vietnam DOOH Platform for live availability"]}, "big-led": {"name": "Big LED & 3D Naked-Eye LED", "shortTag": "Prime Junctions — 300K–1M Views/Day", "summary": "High-resolution outdoor LED & 3D curved screens at central roundabouts, supporting dayparting & Proof of Play.", "specs": ["Traffic Reach: 300,000 to 1,000,000+ daily impressions", "Formats: 15s/30s TVC slots, 3D Naked-Eye anamorphic content ready", "Operations: Remote CMS control, real-time monitoring, Decree 342/2025 compliant play logs", "Pricing: Flexible weekly/monthly packages or Programmatic RTB"]}, "pano": {"name": "Urban Pano Network", "shortTag": "Arterial Traffic Corridors", "summary": "Dense network of wall-mounted Pano billboards across major intersections, roundabouts, and commercial corridors.", "specs": ["Locations: High-density urban intersections and flagship building facades", "Illumination: 24/7 visibility with high-efficiency night LED floodlights", "Production: Weatherproof Hiflex / backlit 3M vinyl with certified structural safety", "Management: Centralized contract tracking and scheduled maintenance"]}, "led-5g": {"name": "Smart 5G LED Poles", "shortTag": "5G + Wi-Fi — Urban Engagement", "summary": "Integrating 5G broadcasting, free public Wi-Fi, and crisp vertical LED displays near residential, hospital, and office hubs.", "specs": ["Connectivity: High-speed 5G small-cell coverage & public Wi-Fi", "Utilities: Public service lookup, city maps, transit info, and local news", "Network: 200+ smart poles across high-footfall inner-city avenues", "Activation: Ideal for O2O campaigns, QR engagement, and point-of-interest targeting"]}, "hoarding": {"name": "Construction Hoardings", "shortTag": "Ultra-Wide — District 1 Core", "summary": "Extended perimeter hoardings along Le Duan, Nguyen Hue, Me Linh Square, and Ba Son Bridge for commanding brand dominance.", "specs": ["Prime Streets: Le Duan, Nguyen Hue, Me Linh Square, Ba Son Bridge...", "Scale: Continuous street-level frontage spanning tens to hundreds of meters", "Impact: Unmatched share-of-voice in central business districts", "Engineering: Reinforced steel framing with sleek architectural finish"]}, "design-build": {"name": "OOH Design & Fabrication", "shortTag": "Turnkey Solutions", "summary": "Turnkey design, permitting, and fabrication for rooftop building logos, project signage, LED totems, and exhibition booths.", "specs": ["Scope: Building rooftop logos, lightboxes, project hoardings, event booths", "Workflow: Structural survey → 3D/CAD design → Permitting → Build & Warranty", "Standards: Certified wind-load safety and architectural aesthetics"]}, "streetlight": {"name": "Artistic Street Lighting", "shortTag": "Urban Landscape Illumination", "summary": "Sponsored urban light-art arches combining city beautification with high-recall brand presence on major boulevards.", "specs": ["Trusted by: BIDV, HDBank, Viettel, VietinBank, Saigon Co.op, MobiFone", "Value: Merges brand storytelling with civic aesthetic enhancement", "Deployment: Central avenues, national holidays, and flagship festivals"]}, "vec-led": {"name": "48 VEC Central LED Screens", "shortTag": "12 Outdoor + 36 Indoor — Hanoi", "summary": "48-screen LED network (12 outdoor, 36 indoor) at the Vietnam Exhibition Center (VEC) — home to national expos and mega-concerts.", "specs": ["Scale: 12 Outdoor LED walls + 36 Indoor LED displays", "Flagship Events: 8Wonder, V-Concert, 80th National Achievements Expo...", "Coverage: Full-venue synchronization across indoor halls and outdoor plazas"]}}, "milestones": [{"year": "2026", "title": "Co-organizer of Vietnam Creative Advertising Awards — Van Xuan Awards", "desc": "Centralink Media was honored with a Certificate of Merit from the Minister of Culture, Sports & Tourism in 2026."}, {"year": "2025", "title": "Inauguration of Ben Thanh – Suoi Tien Metro Line", "desc": "09/03/2025 — Welcomed 200+ VIP guests including the Japanese Ambassador, Consul General, and senior leaders."}, {"year": "2025", "title": "Opening Ceremony of Tan Son Nhat Terminal T3", "desc": "19/04/2025 — National flagship milestone attended by the Prime Minister and state dignitaries."}, {"year": "2023", "title": "Pioneered Mobile OOH Booking Era", "desc": "Launched on Google Play & App Store, digitizing outdoor media discovery and reservation."}, {"year": "2022", "title": "Vietnam's First Aerial Drone Show", "desc": "Bach Dang Wharf Park, HCMC — landmark aerial light performance."}, {"year": "2021", "title": "Vietnam's First & Largest 3D Naked-Eye LED Screen", "desc": "Mui Tan, Quy Nhon — ushering in the 3D DOOH wave across Vietnam."}, {"year": "2017", "title": "Large-Scale Music Festivals & Live Events", "desc": "Vung Tau & HCMC mega-concerts drawing tens of thousands of attendees."}], "btl": [{"id": "drone-show", "name": "Artistic Drone Light Show", "badge": "1,000+ Drones", "desc": "Operating a fleet of 1,000+ drones, Centralink delivers synchronized aerial light storytelling and stage spectacles."}, {"id": "3d-mapping", "name": "Architectural 3D Mapping", "badge": "2026 Showcase", "desc": "Transforming historic landmarks and facades into living canvases of light and brand narrative."}, {"id": "events", "name": "Turnkey Event Production", "badge": "Full-Service", "desc": "From concept & stage production to live operations and media amplification for concerts, launches, and awards."}, {"id": "van-xuan", "name": "Van Xuan Awards 2026", "badge": "Co-organizing Partner", "desc": "Vietnam Creative Advertising Awards — national project co-hosted by MCST, HCMC People's Committee & VAA."}], "orderWorkflow": {"title": "8-Step Digitized Order Workflow", "lead": "Fast response time, 100% digitized workflow with full step-by-step audit trails.", "steps": [{"num": "01", "title": "Intake", "desc": "Booking & sales assignment"}, {"num": "02", "title": "Allocation", "desc": "Lock sites & broadcast slots"}, {"num": "03", "title": "Pricing Policy", "desc": "Rate-card proposal approval"}, {"num": "04", "title": "Contract", "desc": "Negotiation & legal review"}, {"num": "05", "title": "Signing", "desc": "Payment schedule setup"}, {"num": "06", "title": "Moderation", "desc": "Artwork & TVC compliance check"}, {"num": "07", "title": "Execution", "desc": "Play schedule, photos & video"}, {"num": "08", "title": "Completion", "desc": "Proof of Play & archiving"}]}, "aiMeasurement": {"title": "AI Audience Measurement — Effective & Privacy-First", "lead": "Edge AI Tracking with anonymized audience aggregation and strict privacy governance.", "nodes": [{"phase": "On-Site Processing", "title": "Camera / Sensor", "desc": "Zone view capture"}, {"phase": "On-Site Processing", "title": "Edge AI", "desc": "Anonymous detection & counting"}, {"phase": "On-Site Processing", "title": "Privacy Filter", "desc": "Strips all personal identifiers"}, {"phase": "Analytics & Reporting", "title": "Event API", "desc": "Verified aggregated events"}, {"phase": "Analytics & Reporting", "title": "Analytics Store", "desc": "Retention & role-based access"}, {"phase": "Analytics & Reporting", "title": "Dashboard", "desc": "Site & campaign KPIs"}], "privacyBadge": "Privacy by Design — No facial recognition, no cross-location tracking. Privacy impact assessed prior to deployment."}, "dataControlCenter": {"title": "Centralink Data Control Center (SOC)", "lead": "Live operations center monitoring screens in real time for instant incident detection and resolution.", "features": [{"title": "Monitoring Wall", "desc": "View up to 20 screens simultaneously with regional filters & auto-patrol."}, {"title": "Operator Console", "desc": "Side-by-side dual big-screen inspection and rapid source switching."}, {"title": "Video Extraction", "desc": "Retrieve recorded broadcast footage for transparent reconciliation & Proof of Play."}]}}, "mappingShowcase": [{"photo": "assets/photos/mapping-1.webp", "caption": "Trình diễn 3D Mapping công trình kiến trúc — Kể chuyện thương hiệu bằng ánh sáng", "captionEn": "Architectural 3D Mapping — Brand Storytelling Through Light"}, {"photo": "assets/photos/mapping-2.webp", "caption": "3D Mapping sự kiện ngoài trời — Đồng bộ âm thanh, ánh sáng & không gian", "captionEn": "Outdoor 3D Mapping Spectacle — Synchronized Light, Sound & Architecture"}], "vanXuan2026Journey": {"bg": "assets/photos/vx26_kv.webp", "items": [{"photo": "assets/photos/vx26_kv.webp", "caption": "Gần 1.700 bài dự thi từ hơn 400 thương hiệu", "captionEn": "Nearly 1,700 Entries from 400+ Brands"}, {"photo": "assets/photos/vx26_1.webp", "caption": "Không khí sự kiện Vạn Xuân Awards 2026", "captionEn": "Van Xuan Awards 2026 Event Atmosphere"}, {"photo": "assets/photos/vx26_2.webp", "caption": "Khoảnh khắc vinh danh sáng tạo Việt Nam 2026", "captionEn": "Honoring Creative Excellence 2026"}, {"photo": "assets/photos/vx26_3.webp", "caption": "Dàn sao hội tụ tại Lễ vinh danh 2026", "captionEn": "Celebrity Lineup at Van Xuan Awards 2026"}, {"photo": "assets/photos/vx26_4.webp", "caption": "Chuỗi hoạt động đồng hành Vạn Xuân Awards 2026", "captionEn": "Van Xuan Awards 2026 Companion Activities"}, {"photo": "assets/photos/vx26_5.webp", "caption": "Dấu ấn truyền thông đa nền tảng 2026", "captionEn": "Multi-Platform Media Impact 2026"}]}, "dashboards": [{"photo": "assets/photos/dashboard-1.webp", "caption": "Báo cáo dữ liệu chiến dịch"}, {"photo": "assets/photos/dashboard-2.webp", "caption": "Nhật ký bằng chứng phát sóng"}, {"photo": "assets/photos/dashboard-3.webp", "caption": "Quản trị nội dung theo thiết bị"}], "compareRows": [{"old": "– Quản lý rời rạc, thiếu dữ liệu tổng thể", "axis": "Quản lý & Giám sát", "new": "✓ Tập trung, phân quyền & minh bạch dữ liệu"}, {"old": "– Mua bán thủ công theo từng vị trí", "axis": "Mô hình bán hàng", "new": "✓ SSP / DSP, đấu giá RTB & định giá linh hoạt"}, {"old": "– Ước lượng lưu lượng thủ công", "axis": "Đo lường hiệu quả", "new": "✓ AI Tracking — Phân tích khán giả ẩn danh chuẩn hóa Digital"}, {"old": "– Vận hành phân tán, khó kiểm soát", "axis": "Vận hành hệ thống", "new": "✓ Giám sát, cảnh báo & điều khiển từ xa"}, {"old": "– Ảnh chụp nghiệm thu thủ công", "axis": "Nghiệm thu chiến dịch", "new": "✓ Hình ảnh, Log phát sóng & Proof of Play"}], "sectionsOrder": [{"id": "clients", "visible": true, "navLabel": "Đối tác", "tag": "Đối tác & Khách hàng", "title": "200+ Thương hiệu đồng hành\ntrên toàn quốc", "lead": "Đồng hành cùng các thương hiệu hàng đầu trong lĩnh vực Bất động sản, Tài chính – Ngân hàng, TMĐT, Công nghệ, FMCG và Agency toàn quốc."}, {"id": "advantages", "visible": true, "navLabel": "Lợi thế", "tag": "Lợi thế của Centralink", "title": "5 Giá trị cốt lõi\ntạo nên chuẩn kết nối mới", "lead": ""}, {"id": "milestones", "visible": true, "navLabel": "Hoạt động", "tag": "Hoạt động nổi bật", "title": "CENTRALINK\nKiến tạo những hành trình", "lead": ""}, {"id": "awards", "visible": true, "navLabel": "Chứng nhận", "tag": "Chứng nhận & Bằng khen", "title": "Bằng khen của Bộ Văn hóa, Thể thao & Du lịch 2026", "lead": "CENTRALINK vinh dự nhận Bằng khen của Bộ trưởng Bộ Văn hóa, Thể thao & Du lịch trong công tác tổ chức Giải thưởng Quảng cáo Sáng tạo Việt Nam 2026 (Vạn Xuân Awards)."}, {"id": "dooh-platform", "visible": true, "navLabel": "pDOOH Platform", "tag": "pDOOH Platform (Programmatic Digital OOH)", "title": "Quản trị tập trung / Định giá linh hoạt / Proof of Play", "lead": "Tối ưu toàn bộ quy trình từ lập kế hoạch, đấu giá thời gian thực (RTB) đến nghiệm thu minh bạch đáp ứng Nghị định 342/2025."}, {"id": "products", "visible": true, "navLabel": "Sản phẩm", "tag": "Hệ sinh thái DOOH", "title": "Sản phẩm thuộc hệ sinh thái pDOOH Platform", "lead": ""}, {"id": "btl", "visible": true, "navLabel": "BTL & Mapping", "tag": "Hệ sinh thái giải pháp BTL", "title": "Drone Show / 3D Mapping / Vạn Xuân Awards 2026", "lead": ""}], "customSections": [], "devRequests": [], "orderWorkflow": {"title": "Quy trình số hóa đơn hàng 8 bước", "lead": "Tốc độ phản hồi nhanh, quy trình số hóa 100%, hệ thống theo dõi và ghi nhận đầy đủ từng bước minh bạch.", "steps": [{"num": "01", "title": "Tiếp nhận", "desc": "Booking và phân công sale"}, {"num": "02", "title": "Xác lập", "desc": "Chốt vị trí, gói phát"}, {"num": "03", "title": "Chính sách", "desc": "Duyệt tờ trình giá"}, {"num": "04", "title": "Hợp đồng", "desc": "Đàm phán và rà soát"}, {"num": "05", "title": "Ký kết", "desc": "Lập lịch thanh toán"}, {"num": "06", "title": "Kiểm duyệt", "desc": "Duyệt maket và TVC"}, {"num": "07", "title": "Triển khai", "desc": "Lịch phát, ảnh, video"}, {"num": "08", "title": "Hoàn tất", "desc": "Nghiệm thu và lưu hồ sơ"}]}, "aiMeasurement": {"title": "Đo lường bằng AI — Hiệu quả và bảo mật", "lead": "AI Tracking xử lý tại biên, dữ liệu tổng hợp và kiểm soát quyền riêng tư chuẩn Digital.", "nodes": [{"phase": "Xử lý tại điểm đặt", "title": "Camera / Sensor", "desc": "Dữ liệu vùng quan sát"}, {"phase": "Xử lý tại điểm đặt", "title": "Edge AI", "desc": "Phát hiện, đếm ẩn danh"}, {"phase": "Xử lý tại điểm đặt", "title": "Privacy Filter", "desc": "Lược bỏ dữ liệu định danh"}, {"phase": "Phân tích & Báo cáo", "title": "Event API", "desc": "Sự kiện tổng hợp có xác thực"}, {"phase": "Phân tích & Báo cáo", "title": "Analytics Store", "desc": "Lưu theo thời hạn và phân quyền"}, {"phase": "Phân tích & Báo cáo", "title": "Dashboard", "desc": "Chỉ số theo điểm đặt & chiến dịch"}], "privacyBadge": "Privacy by Design — Không nhận diện danh tính, không theo dõi xuyên địa điểm. Đánh giá quyền riêng tư trước triển khai."}, "dataControlCenter": {"title": "Trung tâm kiểm soát dữ liệu của Centralink", "lead": "Trung tâm điều hành theo dõi TRỰC TIẾP màn hình, phát hiện sự cố và xử lý kịp thời.", "features": [{"title": "Tường giám sát", "desc": "Xem đến 20 màn hình một lúc, lọc theo nhóm địa bàn, tuần tra tự động."}, {"title": "Bàn điều hành", "desc": "Xem lớn hai màn hình cạnh nhau, chuyển nguồn nhanh."}, {"title": "Trích xuất video", "desc": "Lấy lại hình ảnh phát sóng để đối chiếu, nghiệm thu minh bạch."}], "photos": [{"photo": "assets/photos/soc-1.webp", "caption": "Trung tâm giám sát trực tiếp hệ thống màn hình toàn quốc"}, {"photo": "assets/photos/soc-2.webp", "caption": "Tường giám sát 20 màn hình & điều phối vận hành"}, {"photo": "assets/photos/soc-3.webp", "caption": "Bàn điều hành & trích xuất bằng chứng phát sóng"}]}, "fxConfig": {"navMorph": "on", "asciiWave": "on", "buttons": "shiny", "hub": "glide", "soc": "bento", "serviceTiles": "on", "aiMotion": "on"}}/*__DATA_END__*/;
+    const DEFAULT_PROFILE_DATA = /*__DATA_START__*/{"meta":{"year":"2027","companyName":"CENTRALINK","legalName":"CÔNG TY CỔ PHẦN CENTRALINK MEDIA","theme":"clean-tech","tagline":"Kết nối hệ sinh thái\nNâng tầm DOOH Việt","heroEyebrow":"HỒ SƠ NĂNG LỰC DOANH NGHIỆP","heroTitle":"CENTRALINK\nPROFILE 2027","heroLead":"Centralink tiên phong tại thị trường Việt Nam trong xây dựng và vận hành pDOOH Platform (Programmatic Digital OOH) — ứng dụng nền tảng công nghệ Programmatic để tối ưu quản trị quảng cáo ngoài trời: Booking, Kết nối, Vận hành, Kiểm soát và Đo lường minh bạch chuẩn Digital.","website":"https://centralink.vn/","hotline":"028 35122333","address":"Số 9A Tôn Đức Thắng, P. Sài Gòn, TP. HCM","qrUrl":"https://centralink.vn/","mktNoteIntro":"pDOOH Platform — Chuẩn kết nối chung cho hệ sinh thái quảng cáo ngoài trời","kpis":[{"val":"500","suf":"+","label":"Billboards & Màn hình LED"},{"val":"34","suf":"","label":"Tỉnh thành phủ sóng"},{"val":"300","suf":"M+","label":"Lượt tiếp cận mỗi ngày"},{"val":"200","suf":"+","label":"Đối tác & Khách hàng"}],"manifesto":{"r1Left":"CENTRALINK","r1Right":"TIÊN PHONG DOOH","r2":"KIẾN TẠO CHUẨN KẾT NỐI  DẪN DẮT TĂNG TRƯỞNG","r3":"TRUYỀN THÔNG  TẠI VIỆT NAM"},"marquee":["CENTRALINK","pDOOH PLATFORM","TIÊN PHONG DOOH","200+ ĐỐI TÁC","300 TRIỆU+ LƯỢT TIẾP CẬN / NGÀY","34 TỈNH THÀNH","500+ BILLBOARDS & BIG LED","TRỤ LED 5G THÔNG MINH","HÀNG RÀO HOARDINGS","DRONE SHOW 1.000+","3D MAPPING","VẠN XUÂN AWARDS 2026"],"awardPhoto":"assets/photos/bangkhen-2026.webp","awardLead":"CENTRALINK vinh dự nhận Bằng khen của Bộ trưởng Bộ Văn hóa, Thể thao & Du lịch trong công tác tổ chức Giải thưởng Quảng cáo Sáng tạo Việt Nam 2026 (Vạn Xuân Awards)."},"advantages":[{"icon":"assets/icons/05_booking_contract_quote.webp","value":"TIÊN PHONG","label":"Ứng dụng Programmatic xây dựng nền tảng pDOOH Platform tại Việt Nam với mức an toàn thông tin cấp độ 3"},{"icon":"assets/icons/07_target_audience_ooh.webp","value":"200+","label":"Đối tác, khách hàng lớn trong nước và quốc tế tin tưởng hợp tác"},{"icon":"assets/icons/06_traffic_impressions_eye.webp","value":"300 Triệu+","label":"Lượt tiếp cận hệ thống bảng biển trên toàn quốc mỗi ngày"},{"icon":"assets/icons/00_folder_chart.webp","value":"100+","label":"Chuyên viên và kỹ sư giàu kinh nghiệm, chuyên nghiệp và nhiệt huyết"},{"icon":"assets/icons/03_ooh_location_map_pin.webp","value":"34 Tỉnh thành","label":"Hệ thống bảng biển phủ sóng toàn quốc tại các trục giao thông trọng điểm"}],"milestones":[{"year":"2026","title":"Đơn vị tham gia tổ chức Giải thưởng QCST VN — Vạn Xuân Awards","desc":"Centralink Media vinh dự nhận Bằng khen của Bộ trưởng Bộ Văn hóa, Thể thao & Du lịch năm 2026.","photo":"assets/photos/milestone_vanxuan_2026.webp","highlight":true},{"year":"2025","title":"Lễ khánh thành Tuyến Metro Bến Thành – Suối Tiên","desc":"09/03/2025 — Đón hơn 200 khách mời là Đại sứ, Tổng Lãnh sự Nhật Bản và lãnh đạo cấp cao.","photo":"assets/photos/events_1.webp"},{"year":"2025","title":"Lễ khai trương Nhà ga T3 Sân bay Tân Sơn Nhất","desc":"19/04/2025 — Sự kiện trọng điểm có sự tham dự của Thủ tướng Chính phủ và nguyên thủ quốc gia.","photo":"assets/photos/milestone_6.webp"},{"year":"2023","title":"Mở đầu kỷ nguyên Booking OOH trên ứng dụng di động","desc":"Có mặt trên Google Play & App Store, số hóa quy trình đặt bảng ngoài trời.","photo":"assets/photos/milestone_2.webp"},{"year":"2022","title":"Tổ chức sự kiện Drone Show đầu tiên tại Việt Nam","desc":"Công viên Bến Bạch Đằng, TP. HCM — cột mốc trình diễn ánh sáng trên không.","photo":"assets/photos/milestone_5.webp"},{"year":"2021","title":"Màn hình LED 3D đầu tiên và lớn nhất tại Việt Nam","desc":"Vị trí Mũi Tấn, Quy Nhơn — mở ra xu hướng DOOH 3D ngoài trời.","photo":"assets/photos/milestone_3.webp"},{"year":"2017","title":"Tổ chức thành công các sự kiện, Đại nhạc hội quy mô lớn","desc":"Vũng Tàu & TP. HCM với hàng chục nghìn khán giả tham dự.","photo":"assets/photos/milestone_4.webp"}],"ecosystemHub":[{"id":"billboard","title":"01. Billboard","sub":"500+ vị trí toàn quốc","desc":"Hệ thống Billboard tấm lớn tại các trục đường cửa ngõ, quốc lộ và đại lộ trung tâm phủ sóng 34 tỉnh thành.","url":"https://centralink.vn/loai-hinh/billboard-1"},{"id":"big-led","title":"02. Big LED","sub":"Giao lộ vàng & LED 3D","desc":"Màn hình Big LED độ phân giải cao và LED cong 3D tại các vòng xoay trung tâm, tiếp cận 300K–1M+ lượt/ngày.","url":"https://centralink.vn/loai-hinh/big-led-2"},{"id":"led-5g","title":"03. Trụ LED 5G","sub":"5G + Wi-Fi đô thị","desc":"Trụ LED 5G thông minh tích hợp Wi-Fi công cộng và tiện ích tra cứu tại khu dân cư, bệnh viện, trường học.","url":"https://centralink.vn/loai-hinh/tru-led-5g-6"},{"id":"pano","title":"04. Pano Quảng Cáo","sub":"Trục đường huyết mạch","desc":"Mạng lưới Pano ốp tường phủ rộng tại các ngã tư, vòng xoay trọng điểm, chiếu sáng LED nổi bật 24/7.","url":"https://centralink.vn/loai-hinh/pano-7"},{"id":"hoarding","title":"05. Hàng Rào Công Trình","sub":"Hoardings trung tâm Q.1","desc":"Hoardings kích thước cực lớn tại Lê Duẩn, Nguyễn Huệ, công trường Mê Linh, chân cầu Ba Son.","url":"https://centralink.vn/loai-hinh/hang-rao-8"},{"id":"streetlight","title":"06. Đèn Đường Nghệ Thuật","sub":"Chiếu sáng cảnh quan","desc":"Giải pháp quảng cáo kết hợp nghệ thuật chiếu sáng đô thị, nâng tầm cảnh quan thành phố và thương hiệu tài trợ.","url":"https://centralink.vn/#tu-van-nhanh"},{"id":"design-build","title":"07. Thiết Kế & Thi Công","sub":"Giải pháp trọn gói","desc":"Thiết kế và thi công trọn gói hộp đèn logo tòa nhà, bảng hiệu dự án, cột LED thông tin và booth sự kiện.","url":"https://centralink.vn/loai-hinh/logo-9"},{"id":"vec-led","title":"08. LED Trung Tâm VEC","sub":"48 màn hình quy mô lớn","desc":"Hệ thống 48 màn hình LED (12 outdoor, 36 indoor) tại Trung tâm Hội chợ Triển lãm Quốc gia VEC, Hà Nội.","url":"https://centralink.vn/#tu-van-nhanh"}],"products":[{"id":"billboard","name":"Hệ thống Billboard Tấm Lớn","shortTag":"500+ Vị trí toàn quốc","goals":["nationwide","city-center"],"cities":["hcm","hanoi","danang","provinces"],"icon":"assets/icons/01_outdoor_led_billboard.webp","bookingUrl":"https://centralink.vn/loai-hinh/billboard-1","summary":"Vị trí cửa ngõ thành phố, quốc lộ, tầm nhìn xa trên 500m với diện tích lớn từ 50m² đến trên 200m².","specs":["Quy mô: 500+ Billboards/LEDs phủ 34 tỉnh thành","Phân bổ: TP.HCM (300+), Hà Nội (150+), Đà Nẵng (50+), Cần Thơ (35+), Hải Phòng (20+)","Tầm nhìn: Xa trên 500m, đón đầu lưu lượng giao thông liên tục","Kết nối: Đấu nối trực tiếp lên pDOOH Platform để kiểm tra lịch trống"],"photos":["assets/photos/01_billboard/01_cover.webp","assets/photos/01_billboard/02.webp","assets/photos/01_billboard/03.webp","assets/photos/01_billboard/04.webp","assets/photos/01_billboard/05.webp"],"visible":true},{"id":"big-led","name":"Màn hình Big LED & LED 3D","shortTag":"Giao lộ vàng — 300K–1M lượt/ngày","goals":["city-center","nationwide"],"cities":["hcm","hanoi","danang"],"icon":"assets/icons/02_3d_corner_led_screen.webp","bookingUrl":"https://centralink.vn/loai-hinh/big-led-2","summary":"Màn hình LED độ phân giải cao và LED cong 3D tại các vòng xoay, đại lộ trung tâm, hỗ trợ phát sóng theo khung giờ & Proof of Play.","specs":["Lưu lượng: 300.000 đến 1.000.000+ lượt tiếp cận/ngày","Định dạng: TVC 15s/30s, hỗ trợ nội dung 3D Naked-Eye","Vận hành: Điều khiển từ xa, giám sát real-time, xuất Log phát sóng NĐ 342/2025","Định giá: Linh hoạt theo gói tuần/tháng hoặc Programmatic RTB"],"photos":["assets/photos/02_big_led/01_cover.webp","assets/photos/02_big_led/02.webp","assets/photos/02_big_led/03.webp","assets/photos/02_big_led/04.webp","assets/photos/02_big_led/05.webp","assets/photos/02_big_led/06.webp","assets/photos/02_big_led/07.webp"],"visible":true},{"id":"pano","name":"Hệ thống Pano Quảng Cáo","shortTag":"Trục đường huyết mạch","goals":["nationwide","city-center"],"cities":["hcm","hanoi","danang","provinces"],"icon":"assets/icons/14_pano_wall_billboard.webp","bookingUrl":"https://centralink.vn/loai-hinh/pano-7","summary":"Mạng lưới Pano ốp tường phủ dày đặc tại các ngã tư, vòng xoay và trục giao thông trọng điểm trên toàn quốc.","specs":["Vị trí: Ngã tư trung tâm, mặt tiền tòa nhà đắc địa","Hiển thị: 24/7 với hệ thống đèn pha LED chiếu sáng ban đêm","Thi công: Bạt Hiflex / bạt 3M xuyên sáng chuẩn kỹ thuật an toàn","Quản lý: Theo dõi hợp đồng và lịch bảo trì tập trung"],"photos":["assets/photos/04_pano/01_cover.webp","assets/photos/04_pano/02.webp","assets/photos/04_pano/03.webp"],"visible":true},{"id":"led-5g","name":"Trụ LED 5G Thông Minh","shortTag":"5G + Wi-Fi — Tương tác đô thị","goals":["urban-5g","city-center"],"cities":["hcm","hanoi"],"icon":"assets/icons/09_vertical_led_standee.webp","bookingUrl":"https://centralink.vn/loai-hinh/tru-led-5g-6","summary":"Tích hợp phát sóng 5G, Wi-Fi miễn phí và màn hình LED dọc sắc nét tại khu dân cư, bệnh viện, trường học, văn phòng.","specs":["Kết nối: Phát sóng 5G tốc độ cao & cung cấp Wi-Fi công cộng","Tiện ích: Tích hợp tra cứu dịch vụ công, bản đồ, xe buýt, tin tức","Mạng lưới: 200+ trụ tại các trục đường nội đô đông đúc","Ứng dụng: Phù hợp chiến dịch O2O, quét QR, kích hoạt người dùng tại điểm"],"photos":["assets/photos/03_led_5g/01_cover.webp","assets/photos/03_led_5g/02.webp","assets/photos/03_led_5g/03.webp","assets/photos/03_led_5g/04.webp","assets/photos/03_led_5g/05.webp","assets/photos/03_led_5g/06.webp"],"visible":true},{"id":"hoarding","name":"Hàng Rào Công Trình (Hoardings)","shortTag":"Kích thước cực lớn — Trung tâm Q.1","goals":["city-center"],"cities":["hcm","hanoi"],"icon":"assets/icons/11_hoarding_fence.webp","bookingUrl":"https://centralink.vn/loai-hinh/hang-rao-8","summary":"Hoardings mặt tiền dài tại Lê Duẩn, Nguyễn Huệ, công trường Mê Linh, Tố Hữu (chân cầu Ba Son) giúp thương hiệu chiếm lĩnh tầm nhìn.","specs":["Vị trí vàng: Lê Duẩn, Nguyễn Huệ, Mê Linh, chân cầu Ba Son...","Diện tích: Mặt dựng kéo dài hàng chục đến hàng trăm mét","Hiệu quả: Tạo độ phủ thương hiệu áp đảo tại khu vực lõi trung tâm","Thi công: Khung thép gia cố chắc chắn, hoàn thiện thẩm mỹ cao"],"photos":["assets/photos/05_hoarding/01_cover.webp","assets/photos/05_hoarding/02.webp","assets/photos/05_hoarding/03.webp","assets/photos/05_hoarding/04.webp","assets/photos/05_hoarding/05.webp","assets/photos/05_hoarding/06.webp"],"visible":true},{"id":"design-build","name":"Thiết Kế & Thi Công Quảng Cáo","shortTag":"Giải pháp trọn gói","goals":["urban-5g","city-center"],"cities":["hcm","hanoi","provinces"],"icon":"assets/icons/15_design_build_blueprint.webp","bookingUrl":"https://centralink.vn/loai-hinh/logo-9","summary":"Thiết kế và thi công trọn gói hộp đèn logo tòa nhà, bảng chắn công trình, bảng hiệu dự án, cột LED thông tin và booth trưng bày.","specs":["Hạng mục: Logo tòa nhà, hộp đèn, bảng hiệu dự án, booth sự kiện","Quy trình: Khảo sát kết cấu → Thiết kế 3D/CAD → Xin phép → Thi công & Bảo hành","Tiêu chuẩn: Đảm bảo an toàn kết cấu gió bão & thẩm mỹ kiến trúc"],"photos":["assets/photos/07_design_build/01_cover.webp","assets/photos/07_design_build/02.webp","assets/photos/07_design_build/03.webp"],"visible":true},{"id":"streetlight","name":"Đèn Đường Nghệ Thuật","shortTag":"Chiếu sáng cảnh quan đô thị","goals":["urban-5g","city-center"],"cities":["hcm","hanoi","danang"],"icon":"assets/icons/12_artistic_streetlight.webp","bookingUrl":"https://centralink.vn/#tu-van-nhanh","summary":"Giải pháp quảng cáo kết hợp nghệ thuật chiếu sáng đô thị, nâng tầm cảnh quan thành phố và hình ảnh thương hiệu tài trợ.","specs":["Đối tác tiêu biểu đã triển khai: BIDV, HDBank, Viettel, VietinBank, Saigon Co.op, MobiFone","Giá trị: Kết hợp truyền thông thương hiệu & đóng góp mỹ quan đô thị","Triển khai: Tuyến đường trung tâm, dịp lễ hội và sự kiện lớn"],"photos":["assets/photos/06_streetlight/01_cover.webp","assets/photos/06_streetlight/02.webp"],"visible":true},{"id":"vec-led","name":"48 Màn Hình LED Trung Tâm VEC","shortTag":"12 Outdoor + 36 Indoor — Hà Nội","goals":["events-btl","nationwide"],"cities":["hanoi"],"icon":"assets/icons/13_vec_led_screens.webp","bookingUrl":"https://centralink.vn/#tu-van-nhanh","summary":"Hệ thống 48 màn hình LED (12 outdoor, 36 indoor) tại Trung tâm Hội chợ Triển lãm Quốc gia VEC — tâm điểm các đại nhạc hội và triển lãm quốc gia.","specs":["Quy mô: 12 màn hình LED Outdoor + 36 màn hình LED Indoor","Sự kiện lớn: 8Wonder, V-Concert, Triển lãm Thành tựu Đất nước 80 năm..."],"photos":["assets/photos/08_vec_led/01_cover.webp","assets/photos/08_vec_led/02.webp","assets/photos/08_vec_led/03.webp","assets/photos/08_vec_led/04.webp"],"visible":true}],"btl":[{"id":"drone-show","name":"Trình Diễn Drone Nghệ Thuật","badge":"1.000+ Drones","desc":"Sở hữu hơn 1.000 drones, Centralink mang đến dịch vụ trình diễn ánh sáng trên không đồng bộ nghệ thuật thị giác và sân khấu.","photo":"assets/photos/09_btl_drone/01_cover.webp","bookingUrl":"https://centralink.vn/#tu-van-nhanh","note":"","icon":"assets/icons/16_btl_drone_show.webp"},{"id":"3d-mapping","name":"3D Mapping Công Trình","badge":"Ảnh mới 2026","desc":"Biến công trình lịch sử và kiến trúc thành không gian kể chuyện sống động bằng ngôn ngữ ánh sáng, lồng ghép thương hiệu tinh tế.","photo":"assets/photos/10_btl_3d_mapping/01_cover.webp","bookingUrl":"https://centralink.vn/#tu-van-nhanh","note":"","icon":"assets/icons/17_btl_3d_mapping.webp"},{"id":"events","name":"Tổ Chức Sự Kiện Trọn Gói","badge":"Trọn gói A–Z","desc":"Từ tư vấn concept, sản xuất thi công đến điều phối vận hành và truyền thông cho đại nhạc hội, lễ khánh thành, lễ trao giải.","photo":"assets/photos/11_btl_events/01_cover.webp","bookingUrl":"https://centralink.vn/#tu-van-nhanh","note":"","icon":"assets/icons/18_btl_event_stage.webp"},{"id":"van-xuan","name":"Vạn Xuân Awards 2026","badge":"Đơn vị phối hợp thực hiện","desc":"Giải thưởng Quảng cáo Sáng tạo Việt Nam — thuộc Đề án quốc gia do Bộ VH-TT&DL, UBND TP.HCM & Hiệp hội Quảng cáo Việt Nam đồng tổ chức.","photo":"assets/photos/12_btl_van_xuan/01_cover.webp","bookingUrl":"https://centralink.vn/#tu-van-nhanh","note":"","icon":"assets/icons/19_btl_vanxuan_trophy.webp"}],"partnerLogos":["assets/partners/logo_01.webp","assets/partners/logo_02.webp","assets/partners/logo_03.webp","assets/partners/logo_04.webp","assets/partners/logo_05.webp","assets/partners/logo_06.webp","assets/partners/logo_07.webp","assets/partners/logo_08.webp","assets/partners/logo_09.webp","assets/partners/logo_10.webp","assets/partners/logo_100.webp","assets/partners/logo_101.webp","assets/partners/logo_102.webp","assets/partners/logo_103.webp","assets/partners/logo_104.webp","assets/partners/logo_105.webp","assets/partners/logo_106.webp","assets/partners/logo_107.webp","assets/partners/logo_108.webp","assets/partners/logo_109.webp","assets/partners/logo_11.webp","assets/partners/logo_110.webp","assets/partners/logo_111.webp","assets/partners/logo_112.webp","assets/partners/logo_113.webp","assets/partners/logo_114.webp","assets/partners/logo_115.webp","assets/partners/logo_116.webp","assets/partners/logo_117.webp","assets/partners/logo_118.webp","assets/partners/logo_119.webp","assets/partners/logo_12.webp","assets/partners/logo_120.webp","assets/partners/logo_121.webp","assets/partners/logo_122.webp","assets/partners/logo_124.webp","assets/partners/logo_125.webp","assets/partners/logo_126.webp","assets/partners/logo_127.webp","assets/partners/logo_13.webp","assets/partners/logo_14.webp","assets/partners/logo_15.webp","assets/partners/logo_16.webp","assets/partners/logo_17.webp","assets/partners/logo_18.webp","assets/partners/logo_19.webp","assets/partners/logo_20.webp","assets/partners/logo_21.webp","assets/partners/logo_22.webp","assets/partners/logo_23.webp","assets/partners/logo_24.webp","assets/partners/logo_25.webp","assets/partners/logo_26.webp","assets/partners/logo_27.webp","assets/partners/logo_28.webp","assets/partners/logo_29.webp","assets/partners/logo_30.webp","assets/partners/logo_31.webp","assets/partners/logo_32.webp","assets/partners/logo_33.webp","assets/partners/logo_34.webp","assets/partners/logo_35.webp","assets/partners/logo_36.webp","assets/partners/logo_37.webp","assets/partners/logo_38.webp","assets/partners/logo_39.webp","assets/partners/logo_40.webp","assets/partners/logo_41.webp","assets/partners/logo_42.webp","assets/partners/logo_43.webp","assets/partners/logo_44.webp","assets/partners/logo_45.webp","assets/partners/logo_46.webp","assets/partners/logo_47.webp","assets/partners/logo_48.webp","assets/partners/logo_49.webp","assets/partners/logo_50.webp","assets/partners/logo_51.webp","assets/partners/logo_52.webp","assets/partners/logo_53.webp","assets/partners/logo_54.webp","assets/partners/logo_55.webp","assets/partners/logo_56.webp","assets/partners/logo_57.webp","assets/partners/logo_58.webp","assets/partners/logo_59.webp","assets/partners/logo_60.webp","assets/partners/logo_61.webp","assets/partners/logo_62.webp","assets/partners/logo_63.webp","assets/partners/logo_64.webp","assets/partners/logo_65.webp","assets/partners/logo_66.webp","assets/partners/logo_67.webp","assets/partners/logo_68.webp","assets/partners/logo_69.webp","assets/partners/logo_70.webp","assets/partners/logo_71.webp","assets/partners/logo_72.webp","assets/partners/logo_73.webp","assets/partners/logo_74.webp","assets/partners/logo_75.webp","assets/partners/logo_76.webp","assets/partners/logo_77.webp","assets/partners/logo_78.webp","assets/partners/logo_79.webp","assets/partners/logo_80.webp","assets/partners/logo_81.webp","assets/partners/logo_82.webp","assets/partners/logo_83.webp","assets/partners/logo_84.webp","assets/partners/logo_85.webp","assets/partners/logo_86.webp","assets/partners/logo_87.webp","assets/partners/logo_88.webp","assets/partners/logo_89.webp","assets/partners/logo_90.webp","assets/partners/logo_91.webp","assets/partners/logo_92.webp","assets/partners/logo_93.webp","assets/partners/logo_94.webp","assets/partners/logo_95.webp","assets/partners/logo_96.webp","assets/partners/logo_97.webp","assets/partners/logo_98.webp","assets/partners/logo_99.webp"],"vanXuanPhotos":[{"photo":"assets/photos/vanxuan-1.webp","caption":"Giải thưởng Quảng cáo Sáng tạo Việt Nam — Vạn Xuân Awards 2026","captionEn":"Vietnam Creative Advertising Awards — Van Xuan Awards 2026"},{"photo":"assets/photos/vanxuan-2.webp","caption":"Đơn vị phối hợp tổ chức & vận hành hệ thống truyền thông ngoài trời","captionEn":"Co-organizing Partner & Nationwide DOOH Media Network Operator"}],"en":{"meta":{"heroEyebrow":"CORPORATE PROFILE","heroTitle":"CENTRALINK PROFILE 2027","heroLead":"Centralink pioneers Vietnam's pDOOH Platform (Programmatic Digital OOH) — applying Programmatic technology to streamline out-of-home advertising governance: Booking, Connectivity, Operations, Control, and Digital-grade measurement.","tagline":"Connecting the Ecosystem — Elevating Vietnam DOOH","address":"9A Ton Duc Thang St., Saigon Ward, HCMC"},"advantages":[{"value":"PIONEER","label":"Applying Programmatic technology to build Vietnam's pDOOH Platform with Level 3 Information Security"},{"value":"200+","label":"Major domestic and international brands & partners trusting our network"},{"value":"300M+","label":"Daily impressions across our nationwide billboard & LED network"},{"value":"100+","label":"Experienced engineers and OOH specialists dedicated to execution"},{"value":"34 Provinces","label":"Nationwide media coverage across Vietnam's key traffic arteries"}],"ecosystemHub":{"billboard":{"title":"01. Billboard","sub":"500+ nationwide sites","desc":"Large-format roadside and highway billboards across key gateways and central boulevards in 34 provinces."},"big-led":{"title":"02. Big LED","sub":"Prime junctions & 3D LED","desc":"High-resolution Big LED and 3D curved LED screens at central roundabouts, reaching 300K–1M+ daily views."},"led-5g":{"title":"03. Smart 5G LED Poles","sub":"5G + Urban Wi-Fi","desc":"Smart 5G LED kiosks integrating public Wi-Fi and civic utilities across residential hubs, hospitals, and campuses."},"pano":{"title":"04. Advertising Pano","sub":"Arterial corridors","desc":"Dense wall-mounted Pano network at major intersections and roundabouts with 24/7 high-lumen LED lighting."},"hoarding":{"title":"05. Construction Hoardings","sub":"District 1 prime frontage","desc":"Ultra-wide hoardings on Le Duan, Nguyen Hue, Me Linh Square, and Ba Son Bridge approach."},"streetlight":{"title":"06. Artistic Street Lighting","sub":"Urban landscape lighting","desc":"Brand-sponsored urban light art installations elevating cityscapes and brand prestige."},"design-build":{"title":"07. Design & Build","sub":"Turnkey OOH fabrication","desc":"End-to-end design and fabrication of rooftop building logos, project signage, LED totems, and event booths."},"vec-led":{"title":"08. VEC Central LEDs","sub":"48 large-scale screens","desc":"48-screen LED network (12 outdoor, 36 indoor) at the Vietnam Exhibition Center (VEC), Hanoi."}},"products":{"billboard":{"name":"Large-Format Billboard Network","shortTag":"500+ Nationwide Sites","summary":"Prime city-gateway and highway locations with >500m long-range visibility and display areas from 50m² to 200m²+.","specs":["Scale: 500+ Billboards & LEDs across 34 provinces","Distribution: HCMC (300+), Hanoi (150+), Da Nang (50+), Can Tho (35+), Hai Phong (20+)","Visibility: Over 500m unobstructed sightline capturing continuous traffic flow","Connectivity: Directly integrated with Vietnam DOOH Platform for live availability"]},"big-led":{"name":"Big LED & 3D Naked-Eye LED","shortTag":"Prime Junctions — 300K–1M Views/Day","summary":"High-resolution outdoor LED & 3D curved screens at central roundabouts, supporting dayparting & Proof of Play.","specs":["Traffic Reach: 300,000 to 1,000,000+ daily impressions","Formats: 15s/30s TVC slots, 3D Naked-Eye anamorphic content ready","Operations: Remote CMS control, real-time monitoring, Decree 342/2025 compliant play logs","Pricing: Flexible weekly/monthly packages or Programmatic RTB"]},"pano":{"name":"Urban Pano Network","shortTag":"Arterial Traffic Corridors","summary":"Dense network of wall-mounted Pano billboards across major intersections, roundabouts, and commercial corridors.","specs":["Locations: High-density urban intersections and flagship building facades","Illumination: 24/7 visibility with high-efficiency night LED floodlights","Production: Weatherproof Hiflex / backlit 3M vinyl with certified structural safety","Management: Centralized contract tracking and scheduled maintenance"]},"led-5g":{"name":"Smart 5G LED Poles","shortTag":"5G + Wi-Fi — Urban Engagement","summary":"Integrating 5G broadcasting, free public Wi-Fi, and crisp vertical LED displays near residential, hospital, and office hubs.","specs":["Connectivity: High-speed 5G small-cell coverage & public Wi-Fi","Utilities: Public service lookup, city maps, transit info, and local news","Network: 200+ smart poles across high-footfall inner-city avenues","Activation: Ideal for O2O campaigns, QR engagement, and point-of-interest targeting"]},"hoarding":{"name":"Construction Hoardings","shortTag":"Ultra-Wide — District 1 Core","summary":"Extended perimeter hoardings along Le Duan, Nguyen Hue, Me Linh Square, and Ba Son Bridge for commanding brand dominance.","specs":["Prime Streets: Le Duan, Nguyen Hue, Me Linh Square, Ba Son Bridge...","Scale: Continuous street-level frontage spanning tens to hundreds of meters","Impact: Unmatched share-of-voice in central business districts","Engineering: Reinforced steel framing with sleek architectural finish"]},"design-build":{"name":"OOH Design & Fabrication","shortTag":"Turnkey Solutions","summary":"Turnkey design, permitting, and fabrication for rooftop building logos, project signage, LED totems, and exhibition booths.","specs":["Scope: Building rooftop logos, lightboxes, project hoardings, event booths","Workflow: Structural survey → 3D/CAD design → Permitting → Build & Warranty","Standards: Certified wind-load safety and architectural aesthetics"]},"streetlight":{"name":"Artistic Street Lighting","shortTag":"Urban Landscape Illumination","summary":"Sponsored urban light-art arches combining city beautification with high-recall brand presence on major boulevards.","specs":["Trusted by: BIDV, HDBank, Viettel, VietinBank, Saigon Co.op, MobiFone","Value: Merges brand storytelling with civic aesthetic enhancement","Deployment: Central avenues, national holidays, and flagship festivals"]},"vec-led":{"name":"48 VEC Central LED Screens","shortTag":"12 Outdoor + 36 Indoor — Hanoi","summary":"48-screen LED network (12 outdoor, 36 indoor) at the Vietnam Exhibition Center (VEC) — home to national expos and mega-concerts.","specs":["Scale: 12 Outdoor LED walls + 36 Indoor LED displays","Flagship Events: 8Wonder, V-Concert, 80th National Achievements Expo...","Coverage: Full-venue synchronization across indoor halls and outdoor plazas"]}},"milestones":[{"year":"2026","title":"Co-organizer of Vietnam Creative Advertising Awards — Van Xuan Awards","desc":"Centralink Media was honored with a Certificate of Merit from the Minister of Culture, Sports & Tourism in 2026."},{"year":"2025","title":"Inauguration of Ben Thanh – Suoi Tien Metro Line","desc":"09/03/2025 — Welcomed 200+ VIP guests including the Japanese Ambassador, Consul General, and senior leaders."},{"year":"2025","title":"Opening Ceremony of Tan Son Nhat Terminal T3","desc":"19/04/2025 — National flagship milestone attended by the Prime Minister and state dignitaries."},{"year":"2023","title":"Pioneered Mobile OOH Booking Era","desc":"Launched on Google Play & App Store, digitizing outdoor media discovery and reservation."},{"year":"2022","title":"Vietnam's First Aerial Drone Show","desc":"Bach Dang Wharf Park, HCMC — landmark aerial light performance."},{"year":"2021","title":"Vietnam's First & Largest 3D Naked-Eye LED Screen","desc":"Mui Tan, Quy Nhon — ushering in the 3D DOOH wave across Vietnam."},{"year":"2017","title":"Large-Scale Music Festivals & Live Events","desc":"Vung Tau & HCMC mega-concerts drawing tens of thousands of attendees."}],"btl":[{"id":"drone-show","name":"Artistic Drone Light Show","badge":"1,000+ Drones","desc":"Operating a fleet of 1,000+ drones, Centralink delivers synchronized aerial light storytelling and stage spectacles."},{"id":"3d-mapping","name":"Architectural 3D Mapping","badge":"2026 Showcase","desc":"Transforming historic landmarks and facades into living canvases of light and brand narrative."},{"id":"events","name":"Turnkey Event Production","badge":"Full-Service","desc":"From concept & stage production to live operations and media amplification for concerts, launches, and awards."},{"id":"van-xuan","name":"Van Xuan Awards 2026","badge":"Co-organizing Partner","desc":"Vietnam Creative Advertising Awards — national project co-hosted by MCST, HCMC People's Committee & VAA."}],"orderWorkflow":{"title":"8-Step Digitized Order Workflow","lead":"Fast response time, 100% digitized workflow with full step-by-step audit trails.","steps":[{"num":"01","title":"Intake","desc":"Booking & sales assignment"},{"num":"02","title":"Allocation","desc":"Lock sites & broadcast slots"},{"num":"03","title":"Pricing Policy","desc":"Rate-card proposal approval"},{"num":"04","title":"Contract","desc":"Negotiation & legal review"},{"num":"05","title":"Signing","desc":"Payment schedule setup"},{"num":"06","title":"Moderation","desc":"Artwork & TVC compliance check"},{"num":"07","title":"Execution","desc":"Play schedule, photos & video"},{"num":"08","title":"Completion","desc":"Proof of Play & archiving"}]},"aiMeasurement":{"title":"AI Audience Measurement — Effective & Privacy-First","lead":"Edge AI Tracking with anonymized audience aggregation and strict privacy governance.","nodes":[{"phase":"On-Site Processing","title":"Camera / Sensor","desc":"Zone view capture"},{"phase":"On-Site Processing","title":"Edge AI","desc":"Anonymous detection & counting"},{"phase":"On-Site Processing","title":"Privacy Filter","desc":"Strips all personal identifiers"},{"phase":"Analytics & Reporting","title":"Event API","desc":"Verified aggregated events"},{"phase":"Analytics & Reporting","title":"Analytics Store","desc":"Retention & role-based access"},{"phase":"Analytics & Reporting","title":"Dashboard","desc":"Site & campaign KPIs"}],"privacyBadge":"Privacy by Design — No facial recognition, no cross-location tracking. Privacy impact assessed prior to deployment."},"dataControlCenter":{"title":"Centralink Data Control Center (SOC)","lead":"Live operations center monitoring screens in real time for instant incident detection and resolution.","features":[{"title":"Monitoring Wall","desc":"View up to 20 screens simultaneously with regional filters & auto-patrol."},{"title":"Operator Console","desc":"Side-by-side dual big-screen inspection and rapid source switching."},{"title":"Video Extraction","desc":"Retrieve recorded broadcast footage for transparent reconciliation & Proof of Play."}]}},"mappingShowcase":[{"photo":"assets/photos/mapping-1.webp","caption":"Trình diễn 3D Mapping công trình kiến trúc — Kể chuyện thương hiệu bằng ánh sáng","captionEn":"Architectural 3D Mapping — Brand Storytelling Through Light"},{"photo":"assets/photos/mapping-2.webp","caption":"3D Mapping sự kiện ngoài trời — Đồng bộ âm thanh, ánh sáng & không gian","captionEn":"Outdoor 3D Mapping Spectacle — Synchronized Light, Sound & Architecture"}],"vanXuan2026Journey":{"bg":"assets/photos/vx26_kv.webp","items":[{"photo":"assets/photos/vx26_kv.webp","caption":"Gần 1.700 bài dự thi từ hơn 400 thương hiệu","captionEn":"Nearly 1,700 Entries from 400+ Brands"},{"photo":"assets/photos/vx26_1.webp","caption":"Không khí sự kiện Vạn Xuân Awards 2026","captionEn":"Van Xuan Awards 2026 Event Atmosphere"},{"photo":"assets/photos/vx26_2.webp","caption":"Khoảnh khắc vinh danh sáng tạo Việt Nam 2026","captionEn":"Honoring Creative Excellence 2026"},{"photo":"assets/photos/vx26_3.webp","caption":"Dàn sao hội tụ tại Lễ vinh danh 2026","captionEn":"Celebrity Lineup at Van Xuan Awards 2026"},{"photo":"assets/photos/vx26_4.webp","caption":"Chuỗi hoạt động đồng hành Vạn Xuân Awards 2026","captionEn":"Van Xuan Awards 2026 Companion Activities"},{"photo":"assets/photos/vx26_5.webp","caption":"Dấu ấn truyền thông đa nền tảng 2026","captionEn":"Multi-Platform Media Impact 2026"}]},"dashboards":[{"photo":"assets/photos/dashboard-1.webp","caption":"Báo cáo dữ liệu chiến dịch"},{"photo":"assets/photos/dashboard-2.webp","caption":"Nhật ký bằng chứng phát sóng"},{"photo":"assets/photos/dashboard-3.webp","caption":"Quản trị nội dung theo thiết bị"}],"compareRows":[{"old":"– Quản lý rời rạc, thiếu dữ liệu tổng thể","axis":"Quản lý & Giám sát","new":"✓ Tập trung, phân quyền & minh bạch dữ liệu"},{"old":"– Mua bán thủ công theo từng vị trí","axis":"Mô hình bán hàng","new":"✓ SSP / DSP, đấu giá RTB & định giá linh hoạt"},{"old":"– Ước lượng lưu lượng thủ công","axis":"Đo lường hiệu quả","new":"✓ AI Tracking — Phân tích khán giả ẩn danh chuẩn hóa Digital"},{"old":"– Vận hành phân tán, khó kiểm soát","axis":"Vận hành hệ thống","new":"✓ Giám sát, cảnh báo & điều khiển từ xa"},{"old":"– Ảnh chụp nghiệm thu thủ công","axis":"Nghiệm thu chiến dịch","new":"✓ Hình ảnh, Log phát sóng & Proof of Play"}],"sectionsOrder":[{"id":"clients","visible":true,"navLabel":"Đối tác","tag":"Đối tác & Khách hàng","title":"200+ Thương hiệu đồng hành\ntrên toàn quốc","lead":"Đồng hành cùng các thương hiệu hàng đầu trong lĩnh vực Bất động sản, Tài chính – Ngân hàng, TMĐT, Công nghệ, FMCG và Agency toàn quốc."},{"id":"advantages","visible":true,"navLabel":"Lợi thế","tag":"Lợi thế của Centralink","title":"5 Giá trị cốt lõi\ntạo nên chuẩn kết nối mới","lead":""},{"id":"milestones","visible":true,"navLabel":"Hoạt động","tag":"Hoạt động nổi bật","title":"CENTRALINK\nKiến tạo những hành trình","lead":""},{"id":"awards","visible":true,"navLabel":"Chứng nhận","tag":"Chứng nhận & Bằng khen","title":"Bằng khen của Bộ Văn hóa, Thể thao & Du lịch 2026","lead":"CENTRALINK vinh dự nhận Bằng khen của Bộ trưởng Bộ Văn hóa, Thể thao & Du lịch trong công tác tổ chức Giải thưởng Quảng cáo Sáng tạo Việt Nam 2026 (Vạn Xuân Awards)."},{"id":"dooh-platform","visible":true,"navLabel":"pDOOH Platform","tag":"pDOOH Platform (Programmatic Digital OOH)","title":"Quản trị tập trung / Định giá linh hoạt / Proof of Play","lead":"Tối ưu toàn bộ quy trình từ lập kế hoạch, đấu giá thời gian thực (RTB) đến nghiệm thu minh bạch đáp ứng Nghị định 342/2025."},{"id":"products","visible":true,"navLabel":"Sản phẩm","tag":"Hệ sinh thái DOOH","title":"Sản phẩm thuộc hệ sinh thái pDOOH Platform","lead":""},{"id":"btl","visible":true,"navLabel":"BTL & Mapping","tag":"Hệ sinh thái giải pháp BTL","title":"Drone Show / 3D Mapping / Vạn Xuân Awards 2026","lead":""}],"customSections":[],"devRequests":[],"orderWorkflow":{"title":"Quy trình số hóa đơn hàng 8 bước","lead":"Tốc độ phản hồi nhanh, quy trình số hóa 100%, hệ thống theo dõi và ghi nhận đầy đủ từng bước minh bạch.","steps":[{"num":"01","title":"Tiếp nhận","desc":"Booking và phân công sale"},{"num":"02","title":"Xác lập","desc":"Chốt vị trí, gói phát"},{"num":"03","title":"Chính sách","desc":"Duyệt tờ trình giá"},{"num":"04","title":"Hợp đồng","desc":"Đàm phán và rà soát"},{"num":"05","title":"Ký kết","desc":"Lập lịch thanh toán"},{"num":"06","title":"Kiểm duyệt","desc":"Duyệt maket và TVC"},{"num":"07","title":"Triển khai","desc":"Lịch phát, ảnh, video"},{"num":"08","title":"Hoàn tất","desc":"Nghiệm thu và lưu hồ sơ"}]},"aiMeasurement":{"title":"Đo lường bằng AI — Hiệu quả và bảo mật","lead":"AI Tracking xử lý tại biên, dữ liệu tổng hợp và kiểm soát quyền riêng tư chuẩn Digital.","nodes":[{"phase":"Xử lý tại điểm đặt","title":"Camera / Sensor","desc":"Dữ liệu vùng quan sát"},{"phase":"Xử lý tại điểm đặt","title":"Edge AI","desc":"Phát hiện, đếm ẩn danh"},{"phase":"Xử lý tại điểm đặt","title":"Privacy Filter","desc":"Lược bỏ dữ liệu định danh"},{"phase":"Phân tích & Báo cáo","title":"Event API","desc":"Sự kiện tổng hợp có xác thực"},{"phase":"Phân tích & Báo cáo","title":"Analytics Store","desc":"Lưu theo thời hạn và phân quyền"},{"phase":"Phân tích & Báo cáo","title":"Dashboard","desc":"Chỉ số theo điểm đặt & chiến dịch"}],"privacyBadge":"Privacy by Design — Không nhận diện danh tính, không theo dõi xuyên địa điểm. Đánh giá quyền riêng tư trước triển khai."},"dataControlCenter":{"title":"Trung tâm kiểm soát dữ liệu của Centralink","lead":"Trung tâm điều hành theo dõi TRỰC TIẾP màn hình, phát hiện sự cố và xử lý kịp thời.","features":[{"title":"Tường giám sát","desc":"Xem đến 20 màn hình một lúc, lọc theo nhóm địa bàn, tuần tra tự động."},{"title":"Bàn điều hành","desc":"Xem lớn hai màn hình cạnh nhau, chuyển nguồn nhanh."},{"title":"Trích xuất video","desc":"Lấy lại hình ảnh phát sóng để đối chiếu, nghiệm thu minh bạch."}],"photos":[{"photo":"assets/photos/soc-1.webp","caption":"Trung tâm giám sát trực tiếp hệ thống màn hình toàn quốc"},{"photo":"assets/photos/soc-2.webp","caption":"Tường giám sát 20 màn hình & điều phối vận hành"},{"photo":"assets/photos/soc-3.webp","caption":"Bàn điều hành & trích xuất bằng chứng phát sóng"}]},"fxConfig":{"asciiWave":"on","buttons":"shiny","hub":"glide","soc":"bento","serviceTiles":"on","aiMotion":"on"}}/*__DATA_END__*/;
     const STORAGE_KEY = 'centralink_profile_cms_v52';
     const ADMIN_PASS = '84488266';
     const EXPAND_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`;
@@ -2821,8 +3244,14 @@
     }
     function initMotion() {
       renderManifesto();
-      if (typeof Lenis !== 'undefined') {
-        lenisInstance = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 1.05, touchMultiplier: 1.35 });
+      if (typeof Lenis !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        lenisInstance = new Lenis({
+          lerp: 0.068,
+          duration: 1.25,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          wheelMultiplier: 0.92
+        });
         if (typeof ScrollTrigger !== 'undefined') {
           lenisInstance.on('scroll', ScrollTrigger.update);
           gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
@@ -2848,7 +3277,7 @@
         if (typeof window.setActiveNavSection === 'function') {
           window.setActiveNavSection(targetSec);
         }
-        if (lenisInstance) lenisInstance.scrollTo(target, { offset: -62, duration: 1.0 });
+        if (lenisInstance) lenisInstance.scrollTo(target, { offset: -62, duration: 1.25 });
         else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
@@ -2905,61 +3334,65 @@
 
 
     const WF_ICONS = [
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+      '<img class="icon-3d-wf" src="assets/icons/20_wf_01_intake.webp" alt="" />',
+      '<img class="icon-3d-wf" src="assets/icons/21_wf_02_locate.webp" alt="" />',
+      '<img class="icon-3d-wf" src="assets/icons/22_wf_03_pricing.webp" alt="" />',
+      '<img class="icon-3d-wf" src="assets/icons/23_wf_04_contract.webp" alt="" />',
+      '<img class="icon-3d-wf" src="assets/icons/24_wf_05_sign.webp" alt="" />',
+      '<img class="icon-3d-wf" src="assets/icons/25_wf_06_approve.webp" alt="" />',
+      '<img class="icon-3d-wf" src="assets/icons/26_wf_07_deploy.webp" alt="" />',
+      '<img class="icon-3d-wf" src="assets/icons/27_wf_08_complete.webp" alt="" />'
     ];
     const AI_NODE_ICONS = [
-      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
-      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
-      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
-      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
-      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
-      '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>'
+      '<img class="icon-3d-node" src="assets/icons/10_ooh_proof_of_play_camera.webp" alt="" />',
+      '<img class="icon-3d-node" src="assets/icons/28_ai_02_edge_chip.webp" alt="" />',
+      '<img class="icon-3d-node" src="assets/icons/29_ai_03_privacy_filter.webp" alt="" />',
+      '<img class="icon-3d-node" src="assets/icons/30_ai_04_event_api.webp" alt="" />',
+      '<img class="icon-3d-node" src="assets/icons/31_ai_05_analytics_store.webp" alt="" />',
+      '<img class="icon-3d-node" src="assets/icons/32_ai_06_dashboard.webp" alt="" />'
     ];
     const SOC_ICONS = [
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="12" y1="3" x2="12" y2="17"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="12" y1="4" x2="12" y2="18"/></svg>',
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>'
+      '<img class="icon-3d-soc" src="assets/icons/33_soc_video_wall.webp" alt="" />',
+      '<img class="icon-3d-soc" src="assets/icons/34_soc_control_desk.webp" alt="" />',
+      '<img class="icon-3d-soc" src="assets/icons/35_soc_video_extract.webp" alt="" />'
     ];
 
     function buildVisualBlocksHtml(wfData, aiData, socData, socBase, isEn) {
+      const pinThemes = [
+        { color: '#2563EB', bg: '#EFF6FF' },
+        { color: '#10B981', bg: '#ECFDF5' },
+        { color: '#7C3AED', bg: '#F5F3FF' },
+        { color: '#F59E0B', bg: '#FFFBEB' }
+      ];
       const wfHtml = wfData ? `
         <div class="pdooh-sub-head"><div><h3>${escHtml(wfData.title)}</h3><p class="pdooh-sub-lead">${escHtml(wfData.lead)}</p></div></div>
-        <div class="wf-timeline-wrap" id="wfTimelineWrap">
-          <svg class="wf-tl-svg no-print" id="wfTimelineSvg" aria-hidden="true">
+        <div class="wf-pin-wrap" id="wfPinWrap">
+          <svg class="wf-pin-svg no-print" id="wfPinSvg" aria-hidden="true">
             <defs>
-              <mask id="wfRevealMask" maskUnits="userSpaceOnUse">
-                <path id="wfMaskPath" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" />
-              </mask>
+              <linearGradient id="wfPinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="50%" stop-color="#0088FF"/>
+                <stop offset="100%" stop-color="#00C2FF"/>
+              </linearGradient>
             </defs>
-            <path id="wfPathBase" fill="none" />
-            <path id="wfPathActive" fill="none" mask="url(#wfRevealMask)" />
-            <path id="wfPathSignal" fill="none" mask="url(#wfRevealMask)" />
+            <path id="wfPinPathBase" />
+            <path id="wfPinPathActive" />
           </svg>
-          <div class="wf-tl-list" id="wfTimelineList">${(wfData.steps || []).map((s, idx) => `
-            <div class="wf-tl-row${idx === 0 ? ' is-reached' : ''}" data-wf-idx="${idx}">
-              <div class="wf-tl-card">
-                <span class="wf-tl-ico">${WF_ICONS[idx % WF_ICONS.length]}</span>
-                <div class="wf-tl-copy">
-                  <span class="wf-tl-step-tag">${isEn ? 'Step' : 'Bước'} ${escHtml(s.num)}</span>
+          <div class="wf-pin-grid" id="wfPinGrid">${(wfData.steps || []).map((s, idx) => {
+            const pt = pinThemes[idx % pinThemes.length];
+            return `
+            <div class="wf-pin-card${idx === 0 ? ' is-popped' : ''}" data-wf-idx="${idx}" style="--pin-color:${pt.color}; --pin-bg:${pt.bg};">
+              <span class="wf-pushpin" aria-hidden="true"></span>
+              <div class="wf-pin-inner">
+                <span class="wf-pin-num">${escHtml(s.num)}</span>
+                <div class="wf-pin-art">${WF_ICONS[idx % WF_ICONS.length]}</div>
+                <div class="wf-pin-copy">
                   <h4>${escHtml(s.title)}</h4>
                   <p>${escHtml(s.desc)}</p>
                 </div>
               </div>
-              <div class="wf-tl-node" aria-hidden="true">
-                <span class="wf-node-num">${escHtml(s.num)}</span>
-                <span class="node-ring-pop"></span>
-                <span class="node-burst"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              </div>
-              <div class="wf-tl-spacer" aria-hidden="true"></div>
-            </div>`).join('')}
-          </div>
+            </div>`;
+          }).join('')}</div>
         </div>` : '';
 
       let aiHtml = '';
@@ -3000,14 +3433,18 @@
                 <div class="ai-nodes-3">${p1Nodes.map((n, j) => renderNode(n, j)).join('')}</div>
               </div>
               <div class="ai-bridge-col" aria-hidden="true">
-                <svg class="ai-bridge-svg" viewBox="0 0 56 48">
-                  <path class="ai-bridge-line" d="M2 14 C 20 14, 36 22, 54 22" />
-                  <path class="ai-bridge-line" d="M2 24 L 54 24" style="animation-delay:-0.35s;" />
-                  <path class="ai-bridge-line" d="M2 34 C 20 34, 36 26, 54 26" style="animation-delay:-0.7s;" />
+                <svg class="ai-bridge-svg" viewBox="0 0 64 48">
+                  <defs>
+                    <linearGradient id="aiBridgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#0055FF"/>
+                      <stop offset="100%" stop-color="#00C2FF"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M4 24 H 52" stroke="url(#aiBridgeGrad)" stroke-width="3.2" stroke-linecap="round" fill="none" />
+                  <path d="M44 15 L 55 24 L 44 33" stroke="url(#aiBridgeGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
                 </svg>
-                <svg class="ai-bridge-vert" viewBox="0 0 44 32">
-                  <path class="ai-bridge-line" d="M16 2 L 16 30" />
-                  <path class="ai-bridge-line" d="M28 2 L 28 30" style="animation-delay:-0.5s;" />
+                <svg class="ai-bridge-vert" viewBox="0 0 44 36">
+                  <path d="M22 3 V 29 M14 22 L 22 30 L 30 22" stroke="#0066FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
                 </svg>
               </div>
               <div class="ai-phase-box">
@@ -3027,15 +3464,25 @@
 
       let socHtml = '';
       if (socData && socBase && socBase.photos) {
-        const socGal = JSON.stringify(socBase.photos.map(ph => ({ src: ph.photo, title: ph.caption }))).replace(/"/g, '&quot;');
+        const socPhotoMap = [1, 2, 0];
+        const socOrdered = socPhotoMap.map(pIdx => socBase.photos[pIdx] || socBase.photos[0]);
+        const socGal = JSON.stringify(socOrdered.map(ph => ({ src: ph.photo, title: ph.caption }))).replace(/"/g, '&quot;');
         socHtml = `
           <div class="pdooh-sub-head"><div><h3>${escHtml(socData.title)}<span class="soc-live-tag"><span class="soc-rec-dot"></span>LIVE 24/7</span></h3><p class="pdooh-sub-lead">${escHtml(socData.lead)}</p></div></div>
-          <div class="soc-cards-3">${(socData.features || []).map((ft, idx) => `
+          <div class="soc-cards-3">${(socData.features || []).map((ft, idx) => {
+            const ph = socOrdered[idx % socOrdered.length];
+            return `
             <div class="soc-feat-card">
-              <div class="soc-feat-head"><span class="soc-feat-ico">${SOC_ICONS[idx % SOC_ICONS.length]}</span><strong>${escHtml(ft.title)}</strong></div>
-              <span>${escHtml(ft.desc)}</span>
-            </div>`).join('')}</div>
-          <div class="grid-3 soc-bento-grid">${socBase.photos.map((ph, idx) => `<div class="media-card" onclick="openImageModal('${escHtml(ph.photo)}', '${escHtml(ph.caption)}', ${socGal}, ${idx})"><img src="${escHtml(ph.photo)}" alt="${escHtml(ph.caption)}" style="aspect-ratio:16/9; height:auto; object-fit:cover;" /><span class="expand-pill">${EXPAND_SVG}</span><div class="cap">${escHtml(ph.caption)}</div></div>`).join('')}</div>`;
+              <div class="soc-feat-media" onclick="openImageModal('${escHtml(ph.photo)}', '${escHtml(ft.title)} — ${escHtml(ph.caption)}', ${socGal}, ${idx})">
+                <img src="${escHtml(ph.photo)}" alt="${escHtml(ft.title)}" />
+                <span class="expand-pill">${EXPAND_SVG}</span>
+              </div>
+              <div class="soc-feat-body">
+                <div class="soc-feat-head"><span class="soc-feat-ico">${SOC_ICONS[idx % SOC_ICONS.length]}</span><strong>${escHtml(ft.title)}</strong></div>
+                <span>${escHtml(ft.desc)}</span>
+              </div>
+            </div>`;
+          }).join('')}</div>`;
       }
       return { wfHtml, aiHtml, socHtml };
     }
@@ -3164,72 +3611,60 @@
     })();
 
     let wfTlTrigger = null;
-    let maxWfProgress = 0;
+    let maxWfPinProgress = 0;
     function initWorkflowZReveal() {
-      const wrap = document.getElementById('wfTimelineWrap');
-      const svg = document.getElementById('wfTimelineSvg');
-      const basePath = document.getElementById('wfPathBase');
-      const activePath = document.getElementById('wfPathActive');
-      const signalPath = document.getElementById('wfPathSignal');
-      const maskPath = document.getElementById('wfMaskPath');
-      if (!wrap || !svg || !basePath || !activePath || !maskPath) return;
-
+      const wrap = document.getElementById('wfPinWrap');
+      const svg = document.getElementById('wfPinSvg');
+      const basePath = document.getElementById('wfPinPathBase');
+      const activePath = document.getElementById('wfPinPathActive');
+      const cards = Array.from(document.querySelectorAll('#wfPinGrid .wf-pin-card'));
+      if (!wrap || !svg || !basePath || !activePath || !cards.length) return;
       if (wfTlTrigger) { wfTlTrigger.kill(); wfTlTrigger = null; }
 
-      const rows = Array.from(wrap.querySelectorAll('.wf-tl-row'));
-      if (!rows.length) return;
-
       const wRect = wrap.getBoundingClientRect();
-      const ys = rows.map(r => {
-        const n = r.querySelector('.wf-tl-node');
-        const nr = n ? n.getBoundingClientRect() : r.getBoundingClientRect();
-        return (nr.top - wRect.top) + nr.height * 0.5;
+      const pts = cards.map(c => {
+        const r = c.getBoundingClientRect();
+        return { x: (r.left - wRect.left) + r.width * 0.5, y: (r.top - wRect.top) + r.height * 0.45 };
       });
-      if (ys.length < 2) return;
+      if (pts.length < 2) return;
 
-      const isMob = window.innerWidth <= 960;
-      const svgW = isMob ? 44 : 68;
-      const cx = svgW / 2;
-      const yStart = ys[0], yEnd = ys[ys.length - 1];
-      const d = `M ${cx} ${yStart.toFixed(1)} L ${cx} ${yEnd.toFixed(1)}`;
-
-      svg.setAttribute('viewBox', `0 0 ${svgW} ${Math.ceil(wRect.height)}`);
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1], p1 = pts[i];
+        const mx = (p0.x + p1.x) * 0.5;
+        d += ` C ${mx.toFixed(1)} ${p0.y.toFixed(1)}, ${mx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+      svg.setAttribute('viewBox', `0 0 ${Math.ceil(wRect.width)} ${Math.ceil(wRect.height)}`);
       basePath.setAttribute('d', d);
       activePath.setAttribute('d', d);
-      if (signalPath) signalPath.setAttribute('d', d);
-      maskPath.setAttribute('d', d);
 
-      const totalLen = Math.max(1, yEnd - yStart);
-      maskPath.style.strokeDasharray = `${totalLen} ${totalLen}`;
+      const totalLen = activePath.getTotalLength() || 1;
+      activePath.style.strokeDasharray = `${totalLen} ${totalLen}`;
+
+      const applyPinProgress = (p) => {
+        const clamped = Math.max(0, Math.min(1, p));
+        if (clamped > maxWfPinProgress) maxWfPinProgress = clamped;
+        const eff = maxWfPinProgress;
+        activePath.style.strokeDashoffset = (totalLen * (1 - eff)).toFixed(1);
+        const reachedCount = Math.min(cards.length, Math.max(1, Math.floor(eff * cards.length) + 1));
+        cards.forEach((c, idx) => {
+          if (idx < reachedCount) c.classList.add('is-popped');
+        });
+      };
 
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function applyWfProgress(p) {
-        const clamped = Math.max(0, Math.min(1, p));
-        if (clamped > maxWfProgress) maxWfProgress = clamped;
-        const eff = maxWfProgress;
-        maskPath.style.strokeDashoffset = (totalLen * (1 - eff)).toFixed(1);
-        const curY = yStart + totalLen * eff;
-        rows.forEach((r, idx) => {
-          if (ys[idx] <= curY + 14) r.classList.add('is-reached');
-        });
-      }
-
       if (reduced || typeof ScrollTrigger === 'undefined') {
-        maxWfProgress = 1;
-        applyWfProgress(1);
+        maxWfPinProgress = 1;
+        applyPinProgress(1);
         return;
       }
-
-      applyWfProgress(maxWfProgress);
-      const firstNode = rows[0].querySelector('.wf-tl-node') || rows[0];
-      const lastNode = rows[rows.length - 1].querySelector('.wf-tl-node') || rows[rows.length - 1];
+      applyPinProgress(maxWfPinProgress);
       wfTlTrigger = ScrollTrigger.create({
-        trigger: firstNode,
-        start: 'center 78%',
-        endTrigger: lastNode,
-        end: 'center 52%',
+        trigger: wrap,
+        start: 'top 74%',
+        end: 'bottom 68%',
         scrub: 0.2,
-        onUpdate: (self) => applyWfProgress(self.progress)
+        onUpdate: (self) => applyPinProgress(self.progress)
       });
     }
     window.addEventListener('resize', () => {
@@ -3360,7 +3795,14 @@
       if (hub.length) {
         document.getElementById('hubNodes').innerHTML = hub.map((h, i) => {
           const he = (isEn && hubEn[h.id]) ? hubEn[h.id] : h;
-          return `<button class="hub-btn" type="button" data-idx="${i}"><span class="t">${he.title}</span><span class="s">${he.sub}</span><div class="hub-btn-acc">${escHtml(he.desc)}<br/><a class="hub-btn-acc-link" href="${escHtml(h.url)}" onclick="event.stopPropagation();">${isEn ? 'Explore site ↗' : 'Xem vị trí ↗'}</a></div></button>`;
+          const mTitle = String(he.title || '').match(/^(\d+)\.\s*(.*)$/);
+          const numStr = mTitle ? mTitle[1] : String(i + 1).padStart(2, '0');
+          const nameOnly = mTitle ? mTitle[2] : he.title;
+          const nameLen = nameOnly.trim().length;
+          const heroStyle = nameLen > 16
+            ? 'font-size:clamp(20px, 2.05vw, 28px);letter-spacing:-0.02em;'
+            : (nameLen <= 11 ? 'font-size:clamp(28px, 2.9vw, 39px);' : 'font-size:clamp(24px, 2.5vw, 33px);');
+          return `<button class="hub-btn" type="button" data-idx="${i}"><div class="hub-btn-rest"><span class="t">${escHtml(he.title)}</span><span class="s">${escHtml(he.sub)}</span></div><div class="hub-btn-hero" aria-hidden="true"><span class="hub-hero-num">${escHtml(numStr)}</span><span class="hub-hero-name" style="${heroStyle}">${escHtml(nameOnly)}</span></div><div class="hub-btn-acc-wrap"><div class="hub-btn-acc">${escHtml(he.desc)}<br/><a class="hub-btn-acc-link" href="${escHtml(h.url)}" onclick="event.stopPropagation();">${isEn ? 'Explore site ↗' : 'Xem vị trí ↗'}</a></div></div></button>`;
         }).join('');
         hub.forEach((h) => {
           const prod = (profileData.products || []).find(p => p.id === h.id);
@@ -3409,7 +3851,7 @@
             }, 360);
           }
           hImg.src = photo;
-          if (item.id === 'led-5g') {
+          if (item.id === 'led-5g' && String(photo).indexOf('03_led_5g') === -1) {
             hImg.style.objectFit = 'contain'; hImg.style.background = '#FFFFFF'; hImg.style.padding = '6px';
           } else {
             hImg.style.objectFit = 'cover'; hImg.style.objectPosition = item.id === 'design-build' ? 'center 8%' : 'center 20%';
@@ -3468,18 +3910,17 @@
           const hubNodesEl = document.getElementById('hubNodes');
           if (!wrap || !hubDetailEl || !hubNodesEl || !hubBtns.length) return;
           const detailBottom = hubDetailEl.getBoundingClientRect().bottom;
-          const disappearLine = detailBottom + 8;
           let firstVisibleIdx = -1;
           hubBtns.forEach((b, i) => {
-            const top = b.getBoundingClientRect().top;
-            const fadeZone = i === 0 ? 24 : 62;
-            const raw = Math.max(0, Math.min(1, (top - disappearLine) / fadeZone));
+            const rect = b.getBoundingClientRect();
+            const visibleH = rect.bottom - detailBottom;
+            const raw = Math.max(0, Math.min(1, visibleH / Math.max(24, rect.height * 0.65)));
             const eased = raw * raw * (3 - 2 * raw);
             b.style.opacity = eased.toFixed(3);
             b.style.visibility = '';
-            b.style.pointerEvents = raw < 0.2 ? 'none' : '';
-            b.style.transform = raw < 1 ? `scale(${(0.975 + 0.025 * eased).toFixed(3)})` : '';
-            if (firstVisibleIdx === -1 && top > disappearLine + 16) firstVisibleIdx = i;
+            b.style.pointerEvents = raw < 0.25 ? 'none' : '';
+            b.style.transform = '';
+            if (firstVisibleIdx === -1 && visibleH > rect.height * 0.05) firstVisibleIdx = i;
           });
           if (performance.now() < hubManualLockUntil) return;
           const wrapRect = wrap.getBoundingClientRect();
@@ -3496,6 +3937,9 @@
           requestAnimationFrame(syncMobileHubOnScroll);
         };
         window.addEventListener('scroll', window._mobileHubScrollHandler, { passive: true });
+        if (lenisInstance && typeof lenisInstance.on === 'function') {
+          lenisInstance.on('scroll', window._mobileHubScrollHandler);
+        }
         window.addEventListener('resize', window._mobileHubResizeHandler, { passive: true });
         requestAnimationFrame(syncMobileHubOnScroll);
       }
@@ -3515,23 +3959,45 @@
       initWorkflowZReveal();
 
       const cmpSource = (!isEn && Array.isArray(profileData.compareRows) && profileData.compareRows.length) ? profileData.compareRows.map(r => [r.old, r.axis, r.new]) : tr('cmpRows');
-      document.getElementById('cmpRows').innerHTML = cmpSource.map(([oldTxt, axisTxt, newTxt]) => `
-        <div class="cmp-item-card">
-          <div class="cmp-row">
-            <div class="cmp-wing cmp-wing--old">
-              <span class="cmp-mobile-badge cmp-mobile-badge--old">${tr('cmpOldBadge')}</span>
-              <span>${oldTxt}</span>
-              <div class="cmp-bar"><div class="cmp-bar-fill-old"></div></div>
+      const downSvg = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m0 0l-6-6m6 6l6-6"/></svg>';
+      const upSvg = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m0 0l-6 6m6-6l6 6"/></svg>';
+      const chevOldSvg = '<svg class="cmp-chev cmp-chev--old" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>';
+      const chevNewSvg = '<svg class="cmp-chev cmp-chev--new" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
+      const fmtCmpBreak = (txt) => escHtml(txt)
+        .replace('Quản lý rời rạc, ', 'Quản lý rời rạc, <br class="cmp-br">')
+        .replace('Mua bán thủ công ', 'Mua bán thủ công <br class="cmp-br">')
+        .replace('Ước lượng lưu lượng ', 'Ước lượng lưu lượng <br class="cmp-br">')
+        .replace('Vận hành phân tán, ', 'Vận hành phân tán, <br class="cmp-br">')
+        .replace('Ảnh chụp nghiệm thu ', 'Ảnh chụp nghiệm thu <br class="cmp-br">')
+        .replace(' &amp; ', ' <br class="cmp-br">&amp; ')
+        .replace(' ẩn danh chuẩn hóa Digital', ' <br class="cmp-br">ẩn danh chuẩn hóa Digital');
+      document.getElementById('cmpRows').innerHTML = cmpSource.map(([oldTxt, axisTxt, newTxt], idx) => {
+        const cleanOld = fmtCmpBreak(String(oldTxt || '').replace(/^[\s–—\-•]+/, '').trim());
+        const cleanNew = fmtCmpBreak(String(newTxt || '').replace(/^[\s✓✔]+/, '').trim());
+        return `
+        <div class="cmp-v53-row${idx === 2 ? ' is-focus' : (idx < 2 ? ' is-above' : ' is-below')}" data-cmp-idx="${idx}">
+          <div class="cmp-v53-wing cmp-v53-old">
+            <div class="cmp-wing-body">
+              <span>${cleanOld}</span>
+              <div class="cmp-meter"><div class="cmp-meter-old"></div></div>
             </div>
-            <div class="cmp-axis"><span>${axisTxt}</span><span>→</span></div>
-            <div class="cmp-wing cmp-wing--new">
-              <span class="cmp-mobile-badge cmp-mobile-badge--new">${tr('cmpNewBadge')}</span>
-              <span>${newTxt}</span>
-              <div class="cmp-bar"><div class="cmp-bar-fill-new"></div></div>
-            </div>
+            <span class="cmp-trend cmp-trend--down" aria-hidden="true">${downSvg}</span>
           </div>
-        </div>
-      `).join('');
+          <div class="cmp-axis-wrap">
+            ${chevOldSvg}
+            <div class="cmp-v53-axis">${axisTxt}</div>
+            ${chevNewSvg}
+          </div>
+          <div class="cmp-v53-wing cmp-v53-new">
+            <div class="cmp-wing-body">
+              <span>${cleanNew}</span>
+              <div class="cmp-meter"><div class="cmp-meter-new"></div></div>
+            </div>
+            <span class="cmp-trend cmp-trend--up" aria-hidden="true">${upSvg}</span>
+          </div>
+        </div>`;
+      }).join('');
+      if (typeof initCmpFocusDeck === 'function') initCmpFocusDeck();
 
       renderProductsFilmstrip();
 
@@ -3545,7 +4011,7 @@
             <span class="expand-pill">${EXPAND_SVG}</span>
           </div>
           <div class="prod-body">
-            <h3>${fmtText(be.name)}</h3>
+            ${b.icon ? `<div class="prod-title-row"><img class="prod-title-ico" src="${b.icon}" alt="" /><h3>${fmtText(be.name)}</h3></div>` : `<h3>${fmtText(be.name)}</h3>`}
             <span class="prod-sub-tag">${escHtml(b.badge)}</span>
             <p class="prod-desc">${fmtText(be.desc)}</p>
             ${b.note ? `<span class="mkt-badge">${b.note}</span>` : ''}
@@ -3693,7 +4159,7 @@
         return `
         <article class="prod-card">
           <div class="prod-thumb" onclick="openProductDetail('${p.id}')">
-            <img class="main-photo" src="${(p.photos && p.photos[0]) || ''}" alt="${pe.name}" style="${p.id === 'led-5g' ? 'object-fit:contain; background:#FFFFFF; padding:6px;' : (p.id === 'design-build' ? 'object-position: center 8%;' : 'object-position: center 25%;')}" />
+            <img class="main-photo" src="${(p.photos && p.photos[0]) || ''}" alt="${pe.name}" style="${(p.id === 'led-5g' && String((p.photos && p.photos[0]) || '').indexOf('03_led_5g') === -1) ? 'object-fit:contain; background:#FFFFFF; padding:6px;' : (p.id === 'design-build' ? 'object-position: center 8%;' : 'object-position: center 25%;')}" />
             ${(p.photos && p.photos.length > 1) ? `
               <div class="folder-fan-card folder-fan-card--1"><img src="${p.photos[1]}" alt="" /></div>
               ${p.photos[2] ? `<div class="folder-fan-card folder-fan-card--2"><img src="${p.photos[2]}" alt="" /></div>` : ''}
@@ -4024,7 +4490,7 @@
       requestAnimationFrame(updateScrollUI);
     }, { passive: true });
     document.getElementById('btnBackTop').addEventListener('click', () => {
-      if (lenisInstance) lenisInstance.scrollTo(0, { duration: 0.9 });
+      if (lenisInstance) lenisInstance.scrollTo(0, { duration: 1.15 });
       else window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
@@ -5365,6 +5831,57 @@
       clearTimeout(window._dotTlResTimer);
       window._dotTlResTimer = setTimeout(buildDotSpiralTimeline, 160);
     }, { passive: true });
+
+    // === v53.0: Scroll-Centered Focus Deck for Traditional vs pDOOH Comparison ===
+    function initCmpFocusDeck() {
+      const deck = document.getElementById('cmpRows');
+      if (!deck) return;
+      const rows = Array.from(deck.querySelectorAll('.cmp-v53-row'));
+      if (!rows.length) return;
+      let activeIdx = 0;
+      let lockUntil = 0;
+
+      const applyFocus = (idx) => {
+        activeIdx = Math.max(0, Math.min(rows.length - 1, idx));
+        rows.forEach((r, i) => {
+          r.classList.toggle('is-focus', i === activeIdx);
+          r.classList.toggle('is-above', i < activeIdx);
+          r.classList.toggle('is-below', i > activeIdx);
+        });
+      };
+      applyFocus(0);
+
+      rows.forEach((r, i) => {
+        r.addEventListener('click', () => {
+          lockUntil = performance.now() + 900;
+          applyFocus(i);
+        });
+      });
+
+      if (window._cmpFocusScrollHandler) {
+        window.removeEventListener('scroll', window._cmpFocusScrollHandler);
+      }
+      let ticking = false;
+      const onScroll = () => {
+        ticking = false;
+        if (performance.now() < lockUntil) return;
+        const deckRect = deck.getBoundingClientRect();
+        if (deckRect.bottom < 0 || deckRect.top > window.innerHeight) return;
+        const midY = window.innerHeight * 0.5;
+        let bestIdx = 0, bestDist = Infinity;
+        rows.forEach((r, i) => {
+          const rect = r.getBoundingClientRect();
+          const dist = Math.abs((rect.top + rect.height * 0.5) - midY);
+          if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+        });
+        if (bestIdx !== activeIdx) applyFocus(bestIdx);
+      };
+      window._cmpFocusScrollHandler = () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+      };
+      window.addEventListener('scroll', window._cmpFocusScrollHandler, { passive: true });
+    }
+    initCmpFocusDeck();
   </script>
 </body>
 </html>
