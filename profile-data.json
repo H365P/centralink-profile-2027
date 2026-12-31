@@ -213,11 +213,12 @@
         "Kết nối: Đấu nối trực tiếp lên pDOOH Platform để kiểm tra lịch trống"
       ],
       "photos": [
-        "assets/photos/01_billboard/01_cover.webp",
-        "assets/photos/01_billboard/02.webp",
-        "assets/photos/01_billboard/03.webp",
-        "assets/photos/01_billboard/04.webp",
-        "assets/photos/01_billboard/05.webp"
+        "assets/photos/curated_v57/billboard_01_de744736.webp",
+        "assets/photos/curated_v57/billboard_02_53fd9866.webp",
+        "assets/photos/curated_v57/billboard_03_339e5af1.webp",
+        "assets/photos/curated_v57/billboard_04_38d6b2a1.webp",
+        "assets/photos/mkt_billboard_1.webp",
+        "assets/photos/pano_4.webp"
       ],
       "visible": true
     },
@@ -244,13 +245,13 @@
         "Định giá: Linh hoạt theo gói tuần/tháng hoặc Programmatic RTB"
       ],
       "photos": [
-        "assets/photos/02_big_led/01_cover.webp",
-        "assets/photos/02_big_led/02.webp",
-        "assets/photos/02_big_led/03.webp",
-        "assets/photos/02_big_led/04.webp",
-        "assets/photos/02_big_led/05.webp",
-        "assets/photos/02_big_led/06.webp",
-        "assets/photos/02_big_led/07.webp"
+        "assets/photos/curated_v57/big-led_01_a90bc0e9.webp",
+        "assets/photos/mkt_pano_night.webp",
+        "assets/photos/curated_v57/big-led_03_2c6d2006.webp",
+        "assets/photos/mkt_bigled_1.webp",
+        "assets/photos/mkt_bigled_2.webp",
+        "assets/photos/pano_b_2.webp",
+        "assets/photos/pano_b_3.webp"
       ],
       "visible": true
     },
@@ -278,9 +279,10 @@
         "Quản lý: Theo dõi hợp đồng và lịch bảo trì tập trung"
       ],
       "photos": [
-        "assets/photos/04_pano/01_cover.webp",
-        "assets/photos/04_pano/02.webp",
-        "assets/photos/04_pano/03.webp"
+        "assets/photos/curated_v57/pano_01_e5608e2e.webp",
+        "assets/photos/pano_4.webp",
+        "assets/photos/curated_v57/pano_03_c2dbf86e.webp",
+        "assets/photos/curated_v57/pano_04_c2433065.webp"
       ],
       "visible": true
     },
@@ -306,12 +308,11 @@
         "Ứng dụng: Phù hợp chiến dịch O2O, quét QR, kích hoạt người dùng tại điểm"
       ],
       "photos": [
-        "assets/photos/03_led_5g/01_cover.webp",
-        "assets/photos/03_led_5g/02.webp",
-        "assets/photos/03_led_5g/03.webp",
-        "assets/photos/03_led_5g/04.webp",
-        "assets/photos/03_led_5g/05.webp",
-        "assets/photos/03_led_5g/06.webp"
+        "assets/photos/curated_v57/led-5g_01_ef2faf0b.webp",
+        "assets/photos/led5g_b_2.webp",
+        "assets/photos/curated_v57/led-5g_03_ebf2fc47.webp",
+        "assets/photos/curated_v57/led-5g_04_d8698bac.webp",
+        "assets/photos/curated_v57/led-5g_05_dcf58692.webp"
       ],
       "visible": true
     },
@@ -336,12 +337,12 @@
         "Thi công: Khung thép gia cố chắc chắn, hoàn thiện thẩm mỹ cao"
       ],
       "photos": [
-        "assets/photos/05_hoarding/01_cover.webp",
-        "assets/photos/05_hoarding/02.webp",
-        "assets/photos/05_hoarding/03.webp",
-        "assets/photos/05_hoarding/04.webp",
-        "assets/photos/05_hoarding/05.webp",
-        "assets/photos/05_hoarding/06.webp"
+        "assets/photos/hoarding_b_1.webp",
+        "assets/photos/hoarding_1.webp",
+        "assets/photos/curated_v57/hoarding_03_305f00ef.webp",
+        "assets/photos/mkt_hoarding_2.webp",
+        "assets/photos/hoarding_b_2.webp",
+        "assets/photos/hoarding_b_3.webp"
       ],
       "visible": true
     },
@@ -367,9 +368,9 @@
         "Tiêu chuẩn: Đảm bảo an toàn kết cấu gió bão & thẩm mỹ kiến trúc"
       ],
       "photos": [
-        "assets/photos/07_design_build/01_cover.webp",
-        "assets/photos/07_design_build/02.webp",
-        "assets/photos/07_design_build/03.webp"
+        "assets/photos/designbuild_1.webp",
+        "assets/photos/designbuild_2.webp",
+        "assets/photos/designbuild_3.webp"
       ],
       "visible": true
     },
@@ -395,8 +396,11 @@
         "Triển khai: Tuyến đường trung tâm, dịp lễ hội và sự kiện lớn"
       ],
       "photos": [
-        "assets/photos/06_streetlight/01_cover.webp",
-        "assets/photos/06_streetlight/02.webp"
+        "assets/photos/streetlight_night.webp",
+        "assets/photos/streetlight_panoramic.webp",
+        "assets/photos/curated_v57/streetlight_03_9b72b1ae.webp",
+        "assets/photos/curated_v57/streetlight_04_27659efc.webp",
+        "assets/photos/curated_v57/streetlight_05_faf99017.webp"
       ],
       "visible": true
     },
@@ -419,10 +423,13 @@
         "Sự kiện lớn: 8Wonder, V-Concert, Triển lãm Thành tựu Đất nước 80 năm..."
       ],
       "photos": [
-        "assets/photos/08_vec_led/01_cover.webp",
-        "assets/photos/08_vec_led/02.webp",
-        "assets/photos/08_vec_led/03.webp",
-        "assets/photos/08_vec_led/04.webp"
+        "assets/photos/curated_v57/vec-led_01_a6d9091e.webp",
+        "assets/photos/curated_v57/vec-led_02_1805e2a2.webp",
+        "assets/photos/vec_2.webp",
+        "assets/photos/curated_v57/vec-led_04_3e6472fe.webp",
+        "assets/photos/vec_4.webp",
+        "assets/photos/curated_v57/vec-led_06_89455061.webp",
+        "assets/photos/curated_v57/vec-led_07_a7848736.webp"
       ],
       "visible": true
     }
@@ -433,7 +440,7 @@
       "name": "Trình Diễn Drone Nghệ Thuật",
       "badge": "1.000+ Drones",
       "desc": "Sở hữu hơn 1.000 drones, Centralink mang đến dịch vụ trình diễn ánh sáng trên không đồng bộ nghệ thuật thị giác và sân khấu.",
-      "photo": "assets/photos/09_btl_drone/01_cover.webp",
+      "photo": "assets/photos/drone_1.webp",
       "bookingUrl": "https://centralink.vn/#tu-van-nhanh",
       "note": "",
       "icon": "assets/icons/16_btl_drone_show.webp"
@@ -443,7 +450,7 @@
       "name": "3D Mapping Công Trình",
       "badge": "Ảnh mới 2026",
       "desc": "Biến công trình lịch sử và kiến trúc thành không gian kể chuyện sống động bằng ngôn ngữ ánh sáng, lồng ghép thương hiệu tinh tế.",
-      "photo": "assets/photos/10_btl_3d_mapping/01_cover.webp",
+      "photo": "assets/photos/mapping-1.webp",
       "bookingUrl": "https://centralink.vn/#tu-van-nhanh",
       "note": "",
       "icon": "assets/icons/17_btl_3d_mapping.webp"
@@ -453,17 +460,17 @@
       "name": "Tổ Chức Sự Kiện Trọn Gói",
       "badge": "Trọn gói A–Z",
       "desc": "Từ tư vấn concept, sản xuất thi công đến điều phối vận hành và truyền thông cho đại nhạc hội, lễ khánh thành, lễ trao giải.",
-      "photo": "assets/photos/11_btl_events/01_cover.webp",
+      "photo": "assets/photos/events_1.webp",
       "bookingUrl": "https://centralink.vn/#tu-van-nhanh",
       "note": "",
       "icon": "assets/icons/18_btl_event_stage.webp"
     },
     {
       "id": "van-xuan",
-      "name": "Vạn Xuân Awards 2026",
-      "badge": "Đơn vị phối hợp thực hiện",
+      "name": "Đơn vị phối hợp thực hiện",
+      "badge": "Vạn Xuân Awards 2026",
       "desc": "Giải thưởng Quảng cáo Sáng tạo Việt Nam — thuộc Đề án quốc gia do Bộ VH-TT&DL, UBND TP.HCM & Hiệp hội Quảng cáo Việt Nam đồng tổ chức.",
-      "photo": "assets/photos/12_btl_van_xuan/01_cover.webp",
+      "photo": "assets/photos/vanxuan-1.webp",
       "bookingUrl": "https://centralink.vn/#tu-van-nhanh",
       "note": "",
       "icon": "assets/icons/19_btl_vanxuan_trophy.webp"
@@ -1197,6 +1204,7 @@
     ]
   },
   "fxConfig": {
+    "navMorph": "on",
     "asciiWave": "on",
     "buttons": "shiny",
     "hub": "glide",
